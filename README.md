@@ -50,6 +50,17 @@ npm run iconos   vuelve a generar icons/
 - `js/vistas/`: una función por pantalla.
 - `js/estado.js` y `js/db.js`: datos en memoria e IndexedDB (`alacena`, `comidas`, `meta`).
 
+## Pendientes de probar en iPhone
+
+La Fase 1 se fusionó sin probarla en un iPhone. Estos criterios siguen **abiertos** y se revisan junto con los de la Fase 2, al final de esa fase. Probar en Android no los cierra.
+
+- [ ] Se instala desde Safari y abre a pantalla completa.
+- [ ] Funciona en modo avión con la app instalada.
+- [ ] Cerrar y volver a abrir la app conserva todo.
+- [ ] Exportar → borrar datos → importar devuelve el mismo estado, guardando el archivo en Archivos.
+
+Además hay que recorrer la lista completa que sigue.
+
 ## Verificación manual en el iPhone
 
 - [ ] Safari muestra la tarjeta para instalar; la app instalada no la muestra.
