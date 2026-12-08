@@ -1,8 +1,8 @@
 # Mi plan
 
-App instalable en iPhone para ver qué comer en cada tiempo, saber si hay ingredientes en la alacena y consultar la rutina del gym. Funciona sin conexión y sin servidor: los datos de uso quedan solo en el teléfono.
+App instalable en iPhone para ver qué comer en cada tiempo, saber si hay ingredientes en la alacena y registrar los entrenos del gym. Funciona sin conexión y sin servidor: los datos de uso quedan solo en el teléfono.
 
-**Estado:** Fase 1 (comidas y alacena). La pestaña Gym es de solo lectura hasta la Fase 2.
+**Estado:** Fase 2 (comidas, alacena y gym). Los planes aprobados de cada fase, desde la 2, están en `docs/`.
 
 ## Instalar en el iPhone
 
@@ -21,6 +21,8 @@ Instálela **antes** de anotar datos: lo guardado en Safari puede no pasar a la 
 
 No cambie el `id` de un ingrediente u opción que ya existe: es lo que lo une con los datos guardados. Si el plan publicado está dañado, la app sigue con el último válido.
 
+Los ejercicios no tienen `id`: su historial se une por el **nombre**. Si cambia el nombre de un ejercicio, empieza un historial nuevo. Las sesiones editadas en el teléfono no se reemplazan con las del plan; la app avisa si el plan cambió.
+
 ## Publicar una versión de la app
 
 Si cambia cualquier archivo que no sea `data/plan.json`:
@@ -32,7 +34,7 @@ Si cambia cualquier archivo que no sea `data/plan.json`:
 ## Respaldo
 
 - **Hacer:** Hoy → ⚙️ → **Exportar respaldo** → «Guardar en Archivos». La app lo recuerda si pasan más de 14 días.
-- **Restaurar:** Hoy → ⚙️ → **Importar respaldo** y elija el archivo. Reemplaza todos los datos actuales.
+- **Restaurar:** Hoy → ⚙️ → **Importar respaldo** y elija el archivo. Reemplaza todos los datos actuales. Un respaldo hecho con la Fase 1 no trae gym, así que deja los entrenos como están.
 
 El respaldo contiene datos personales: no lo suba a este repositorio. Borrar la app del iPhone borra sus datos, así que exporte antes.
 
@@ -48,16 +50,26 @@ npm run iconos   vuelve a generar icons/
 
 - `js/logic/`: lógica pura, sin DOM, con pruebas en `tests/`.
 - `js/vistas/`: una función por pantalla.
-- `js/estado.js` y `js/db.js`: datos en memoria e IndexedDB (`alacena`, `comidas`, `meta`).
+- `js/estado.js` y `js/db.js`: datos en memoria e IndexedDB (`alacena`, `comidas`, `entrenos`, `rutinas`, `meta`). Para cambiar los almacenes, agregue una migración al final de `MIGRACIONES`; no modifique las anteriores.
+- `js/entreno-activo.js`: entreno en curso, descanso, sonido y pantalla encendida.
 
 ## Pendientes de probar en iPhone
 
-La Fase 1 se fusionó sin probarla en un iPhone. Estos criterios siguen **abiertos** y se revisan junto con los de la Fase 2, al final de esa fase. Probar en Android no los cierra.
+Las Fases 1 y 2 no se han probado en un iPhone. Estos criterios siguen **abiertos** hasta la prueba conjunta. Probar en Android no los cierra.
+
+**Fase 1**
 
 - [ ] Se instala desde Safari y abre a pantalla completa.
 - [ ] Funciona en modo avión con la app instalada.
 - [ ] Cerrar y volver a abrir la app conserva todo.
 - [ ] Exportar → borrar datos → importar devuelve el mismo estado, guardando el archivo en Archivos.
+
+**Fase 2**
+
+- [ ] Registrar Lower A completo.
+- [ ] Bloquear la pantalla 60 s durante un descanso y al volver ver el tiempo correcto.
+- [ ] La próxima vez, «Anterior» aparece lleno.
+- [ ] Cerrar la app a mitad de entreno y retomarlo.
 
 Además hay que recorrer la lista completa que sigue.
 
@@ -72,3 +84,16 @@ Además hay que recorrer la lista completa que sigue.
 - [ ] Exportar guarda el archivo en Archivos; borrar los datos e importarlo deja todo igual.
 - [ ] Cambiar las horas en Ajustes cambia el tiempo marcado como «ahora».
 - [ ] Se lee bien en modo claro y oscuro.
+
+Gym:
+
+- [ ] El teclado numérico deja escribir decimales y no tapa la serie que se está anotando.
+- [ ] Al terminar el descanso con la app abierta suena un aviso (con el interruptor de silencio apagado) y aparece «¡Descanso terminado!».
+- [ ] La pantalla no se apaga sola mientras se ve el entreno.
+- [ ] El RIR anterior se ve en gris y no cuenta como anotado.
+- [ ] Reemplazar, reordenar, agregar y quitar series funciona con una mano.
+- [ ] Descartar pide confirmación; Terminar muestra el resumen antes de guardar.
+- [ ] Editar una sesión y restaurarla no borra el historial.
+- [ ] La cena muestra el extra de arroz al empezar un entreno de fuerza, y «si entrena hoy» antes de empezarlo.
+
+Con la pantalla bloqueada o la app en segundo plano el aviso puede no sonar: es un límite del teléfono. El tiempo sí queda correcto.
