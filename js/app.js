@@ -1,31 +1,44 @@
 // Arranque, navegación por pestañas y service worker.
 import { actualizarPlan, cargarDatos, estado } from './estado.js';
+import { mantenerEncendida, pintar } from './entreno-activo.js';
 import { avisar, boton, h } from './ui.js';
 import { vistaHoy } from './vistas/hoy.js';
 import { vistaAhora, vistaComidas, vistaOpcion } from './vistas/comidas.js';
 import { vistaAlacena, vistaRevisar } from './vistas/alacena.js';
-import { vistaGym } from './vistas/gym.js';
+import { vistaGym, vistaSesion } from './vistas/gym.js';
+import { vistaEntreno, vistaTerminar } from './vistas/entreno.js';
+import { vistaEjercicio, vistaHistorial } from './vistas/historial.js';
+import { vistaEditarRutina } from './vistas/editar-rutina.js';
 import { vistaAjustes } from './vistas/ajustes.js';
 
-// `texto`: cómo se llama la pantalla en el enlace «volver» del detalle de una opción.
+// `texto`: cómo se llama la pantalla en el enlace «volver» de un detalle.
+// `desde`: pestañas desde las que se abre un detalle; «volver» regresa a esa pantalla.
 const RUTAS = {
   hoy: { vista: vistaHoy, pestana: 'hoy', texto: 'Hoy' },
   ajustes: { vista: vistaAjustes, pestana: 'hoy' },
   comidas: { vista: vistaComidas, pestana: 'comidas', texto: 'Comidas' },
   ahora: { vista: vistaAhora, pestana: 'comidas', texto: '¿Qué puedo comer ahora?' },
-  opcion: { vista: vistaOpcion },
+  opcion: { vista: vistaOpcion, desde: ['hoy', 'comidas'] },
   alacena: { vista: vistaAlacena, pestana: 'alacena' },
   revisar: { vista: vistaRevisar, pestana: 'alacena' },
   gym: { vista: vistaGym, pestana: 'gym' },
+  sesion: { vista: vistaSesion, pestana: 'gym', texto: 'Sesión' },
+  editar: { vista: vistaEditarRutina, pestana: 'gym' },
+  entreno: { vista: vistaEntreno, pestana: 'gym', texto: 'Entreno en curso' },
+  terminar: { vista: vistaTerminar, pestana: 'gym' },
+  historial: { vista: vistaHistorial, pestana: 'gym', texto: 'Entreno' },
+  ejercicio: { vista: vistaEjercicio, pestana: 'gym', desde: ['gym'] },
 };
 
 const contenedor = document.getElementById('vista');
 const posiciones = new Map(); // ruta -> scroll, para volver al mismo lugar desde un detalle
 let rutaActual = null;
-let anterior = null; // pantalla desde la que se abrió el detalle de una opción
+let anterior = null; // pantalla desde la que se abrió un detalle
 
 function leerRuta() {
-  const [, nombre, parametro] = location.hash.split('/');
+  const [, nombre, codificado] = location.hash.split('/');
+  let parametro = codificado;
+  try { parametro = codificado && decodeURIComponent(codificado); } catch { /* enlace mal escrito: se usa tal cual */ }
   return Object.hasOwn(RUTAS, nombre ?? '') ? { nombre, parametro, ...RUTAS[nombre] } : { nombre: 'hoy', ...RUTAS.hoy };
 }
 
@@ -35,7 +48,7 @@ function dibujar({ enfocarTitulo = false } = {}) {
   const pestana = ruta.pestana ?? anterior?.pestana ?? 'comidas';
   const foco = contenedor.contains(document.activeElement) ? document.activeElement.dataset.foco : null;
   const y = scrollY;
-  contenedor.replaceChildren(...ruta.vista({ parametro: ruta.parametro, anterior, redibujar: dibujar }).flat(Infinity).filter(Boolean));
+  contenedor.replaceChildren(...ruta.vista({ parametro: ruta.parametro, anterior, redibujar: dibujar, ir }).flat(Infinity).filter(Boolean));
   for (const a of document.querySelectorAll('#pestanas a')) {
     if (a.hash === `#/${pestana}`) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
@@ -43,14 +56,24 @@ function dibujar({ enfocarTitulo = false } = {}) {
   scrollTo(0, enfocarTitulo ? 0 : y);
   const destino = enfocarTitulo ? contenedor.querySelector('h1') : foco && contenedor.querySelector(`[data-foco="${CSS.escape(foco)}"]`);
   destino?.focus({ preventScroll: true });
+  pintar();
+  mantenerEncendida(ruta.nombre === 'entreno');
+}
+
+/** Navega desde código y empieza arriba. */
+function ir(ruta) {
+  posiciones.delete(ruta);
+  location.hash = ruta;
 }
 
 function navegar() {
   const ruta = leerRuta();
-  if (ruta.nombre === 'opcion' && rutaActual?.texto) anterior = rutaActual;
+  if (ruta.desde && rutaActual?.nombre !== ruta.nombre) anterior = rutaActual?.texto && ruta.desde.includes(rutaActual.pestana) ? rutaActual : null;
   rutaActual = { ...ruta, ruta: location.hash || '#/hoy' };
   dibujar({ enfocarTitulo: true });
-  scrollTo(0, posiciones.get(rutaActual.ruta) ?? 0);
+  const y = posiciones.get(rutaActual.ruta);
+  if (y != null) scrollTo(0, y);
+  else contenedor.querySelector('[data-pendiente]')?.scrollIntoView(); // retoma el entreno donde iba
 }
 
 history.scrollRestoration = 'manual';
@@ -59,8 +82,8 @@ document.addEventListener('click', (e) => {
   const enlace = e.target.closest('a[href^="#/"]');
   if (!enlace || !rutaActual) return;
   posiciones.set(rutaActual.ruta, scrollY);
-  // Solo «volver» conserva la posición; las demás entradas empiezan arriba.
-  if (!enlace.classList.contains('volver')) posiciones.delete(enlace.hash);
+  // Solo «volver» y «retomar» conservan la posición; las demás entradas empiezan arriba.
+  if (!enlace.matches('.volver, [data-conservar]')) posiciones.delete(enlace.hash);
   if (enlace.hash === location.hash) scrollTo(0, 0);
 });
 
@@ -93,6 +116,8 @@ async function iniciar() {
   registrarServiceWorker().catch((e) => console.warn('Sin service worker:', e));
   try {
     await cargarDatos();
+    // La app instalada abre sin ruta: si hay un entreno a medias, vuelve directo a él.
+    if (!location.hash && estado.activo) history.replaceState(null, '', '#/entreno');
     const primeraVez = !estado.plan;
     if (!primeraVez) navegar(); // abre de inmediato con el último plan guardado
     await refrescarPlan();

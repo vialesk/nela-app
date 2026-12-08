@@ -17,7 +17,7 @@ async function importar(archivo, redibujar) {
   const { datos, exportado } = respaldo;
   const si = await confirmar({
     titulo: '¿Importar este respaldo?',
-    texto: `Es del ${fechaCorta(new Date(exportado))}: ${datos.alacena.length} ingredientes y ${datos.comidas.length} comidas. Reemplaza los datos que hay ahora en la app.`,
+    texto: `Es del ${fechaCorta(new Date(exportado))}: ${datos.alacena.length} ingredientes, ${datos.comidas.length} comidas${datos.entrenos ? ` y ${datos.entrenos.length} entrenos. Reemplaza todos los datos que hay ahora en la app.` : '. Es de una versión anterior: reemplaza alacena, comidas y ajustes, y sus entrenos quedan igual.'}`,
     si: 'Importar',
   });
   if (!si) return;
@@ -50,7 +50,7 @@ function seccionRespaldo(redibujar) {
     boton('Borrar todos los datos', async () => {
       const si = await confirmar({
         titulo: '¿Borrar todos los datos?', peligro: true, si: 'Borrar',
-        texto: 'Se borran la alacena, las comidas registradas y los ajustes de este teléfono. Solo se recuperan con un respaldo.',
+        texto: 'Se borran la alacena, las comidas, los entrenos, las rutinas editadas y los ajustes de este teléfono. Solo se recuperan con un respaldo.',
       });
       if (!si) return;
       await borrarDatos();
