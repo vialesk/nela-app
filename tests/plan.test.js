@@ -20,12 +20,14 @@ test('usos por semana cuenta opciones distintas', () => {
   assert.equal(usos.has('clara'), false);
 });
 
-test('extra de fuerza solo en la cena de los días indicados', () => {
+test('extra de fuerza solo en la cena, según el entreno de hoy', () => {
   const cena = plan.opcion.get('cen_pollo');
-  assert.match(extraDeFuerza(plan, 'lunes', cena), /⅓ tz cocido de arroz/);
-  assert.equal(extraDeFuerza(plan, 'miercoles', cena), null);
-  assert.equal(extraDeFuerza(plan, 'lunes', plan.opcion.get('alm_res')), null);
-  assert.equal(extraDeFuerza(plan, 'lunes', plan.opcion.get('cen_omelette')), plan.regla.get('dia_fuerza').texto);
+  assert.equal(extraDeFuerza(plan, 'si', cena), 'Por su entreno de fuerza de hoy: agregue ⅓ tz cocido de arroz.');
+  assert.equal(extraDeFuerza(plan, 'quizas', cena), 'Si entrena hoy: agregue ⅓ tz cocido de arroz.');
+  assert.equal(extraDeFuerza(plan, null, cena), null);
+  assert.equal(extraDeFuerza(plan, 'si', plan.opcion.get('alm_res')), null);
+  assert.equal(extraDeFuerza(plan, 'quizas', plan.opcion.get('cen_omelette')),
+    'Si entrena hoy: si la cena no lleva arroz, +1 tortilla o ¼ tz de gallo pinto.');
 });
 
 test('no se muestran nombres propios', () => {

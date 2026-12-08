@@ -1,9 +1,10 @@
-import { comidaDe, estado } from '../estado.js';
+import { comidaDe, estado, fuerzaDeHoy } from '../estado.js';
 import { diaDe, fechaCorta, fechaISO } from '../logic/fechas.js';
 import { evaluarTiempo } from '../logic/disponibilidad.js';
 import { extraDeFuerza } from '../logic/plan.js';
 import { tocaRespaldar } from '../logic/respaldo.js';
 import { boton, detalleEstado, etiquetaOpcion, h, titulo } from '../ui.js';
+import { tarjetaEnCurso } from './gym.js';
 import { botonComi, botonDeshacer, filaOpcion, NOMBRE_DIA, nota, notaCarneRoja } from './comun.js';
 
 const abiertos = new Set();
@@ -30,7 +31,7 @@ function tarjetaTiempo(tiempo, dia, fecha, redibujar) {
   const comida = comidaDe(fecha, tiempo.id);
   // La comida registrada puede ser de otro día o ya no existir en el plan.
   const opcion = comida ? plan.opcion.get(comida.opcionId) : recomendada.opcion;
-  const extra = opcion && extraDeFuerza(plan, dia, opcion);
+  const extra = opcion && extraDeFuerza(plan, fuerzaDeHoy(new Date()), opcion);
   const preEntreno = tiempo.id === 'merienda2' && plan.regla.get('pre_entreno')?.texto;
 
   const principal = comida
@@ -57,18 +58,25 @@ function tarjetaTiempo(tiempo, dia, fecha, redibujar) {
     })))));
 }
 
+function tarjetaGym(dia, fecha) {
+  const { plan, entrenos, activo } = estado;
+  if (activo) return tarjetaEnCurso();
+  const hechos = entrenos.filter((e) => e.fecha === fecha);
+  const delDia = plan.rutina.sesiones[plan.rutina.semana[dia]];
+  const [icono, texto] = hechos.length ? ['✔️', `Hoy entrenó: ${hechos.map((e) => e.nombre).join(', ')}`]
+    : delDia ? ['🏋️', `Gym: ${delDia.nombre}`] : ['🌿', 'Hoy no hay gym. Día de descanso.'];
+  return h('a', { class: 'tarjeta enlace', href: '#/gym' }, h('span', { 'aria-hidden': 'true' }, icono), h('span', {}, texto));
+}
+
 export function vistaHoy({ redibujar }) {
   const { plan, alacena, ajustes } = estado;
   const ahora = new Date();
   const dia = diaDe(ahora);
-  const sesion = plan.rutina.sesiones[plan.rutina.semana[dia]];
   return [
     titulo('Hoy', h('a', { class: 'icono', href: '#/ajustes', 'aria-label': 'Ajustes' }, '⚙️')),
     h('p', { class: 'fecha' }, `${NOMBRE_DIA[dia]} ${fechaCorta(ahora)}`),
     tarjetaInstalar(redibujar),
-    h('a', { class: 'tarjeta enlace', href: '#/gym' },
-      h('span', { 'aria-hidden': 'true' }, sesion ? '🏋️' : '🌿'),
-      h('span', {}, sesion ? `Gym: ${sesion.nombre}` : 'Hoy no hay gym. Día de descanso.')),
+    tarjetaGym(dia, fechaISO(ahora)),
     alacena.size === 0 && h('a', { class: 'tarjeta enlace destacada', href: '#/revisar' },
       h('span', { 'aria-hidden': 'true' }, '🧺'), h('span', {}, 'Empiece por revisar su alacena para saber qué puede preparar.')),
     tocaRespaldar(ajustes, ahora) && h('a', { class: 'tarjeta enlace', href: '#/ajustes' },

@@ -73,15 +73,23 @@ export function usosPorIngrediente(plan) {
   return usos;
 }
 
-/** Extra de los días de fuerza para una cena, o null si ese día no aplica. */
-export function extraDeFuerza(plan, dia, opcion) {
+/**
+ * Extra de fuerza para una cena, o null si no aplica.
+ * `fuerza` viene de fuerzaHoy(): 'si' (hay entreno) | 'quizas' (solo calendario) | null.
+ */
+export function extraDeFuerza(plan, fuerza, opcion) {
   const regla = plan.regla.get('dia_fuerza');
-  if (!regla?.dias?.includes(dia) || opcion.tiempo !== 'cena') return null;
+  if (!fuerza || !regla || opcion.tiempo !== 'cena') return null;
   const { extra } = regla;
   const ingrediente = extra && plan.ingrediente.get(extra.id);
-  if (!ingrediente || !opcion.ingredientes.some((i) => i.id === extra.id)) return regla.texto;
-  const cantidad = extra.cant === 1 ? '' : `${extra.cant} × `;
-  return `Hoy es día de fuerza: agregue ${cantidad}${ingrediente.porcion} de ${ingrediente.nombre.toLowerCase()}.`;
+  const inicio = fuerza === 'si' ? 'Por su entreno de fuerza de hoy' : 'Si entrena hoy';
+  if (ingrediente && opcion.ingredientes.some((i) => i.id === extra.id)) {
+    const cantidad = extra.cant === 1 ? '' : `${extra.cant} × `;
+    return `${inicio}: agregue ${cantidad}${ingrediente.porcion} de ${ingrediente.nombre.toLowerCase()}.`;
+  }
+  // La regla trae la alternativa en su propia frase: «Si la cena no lleva arroz, ...».
+  const alternativa = regla.texto.split(/(?<=\.)\s+/).find((f) => /no lleva/.test(f));
+  return `${inicio}: ${alternativa ? alternativa[0].toLowerCase() + alternativa.slice(1) : regla.texto}`;
 }
 
 /** La app no muestra nombres de personas: quita un «para Fulana» al final de una frase. */
