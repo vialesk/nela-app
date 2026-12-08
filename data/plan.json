@@ -1,0 +1,1591 @@
+{
+  "version": "2026-12-07",
+  "persona": "Nela",
+  "fuente": "Plan alimenticio — Recomposición (Nela), https://claude.ai/artifact/1MK6nfMbbov2uTfrKPZi58",
+  "metas_diarias": {
+    "kcal": 1870,
+    "proteina": "135–145",
+    "carbos": 215,
+    "grasa": 50
+  },
+  "tiempos": [
+    {
+      "id": "desayuno",
+      "nombre": "Desayuno"
+    },
+    {
+      "id": "merienda1",
+      "nombre": "Merienda 1"
+    },
+    {
+      "id": "almuerzo",
+      "nombre": "Almuerzo"
+    },
+    {
+      "id": "merienda2",
+      "nombre": "Merienda 2 (pre-entreno)"
+    },
+    {
+      "id": "cena",
+      "nombre": "Cena"
+    }
+  ],
+  "semana": {
+    "lunes": {
+      "desayuno": [
+        "des_pinto",
+        "des_pan",
+        "des_sandwich"
+      ],
+      "merienda1": [
+        "m1_leche",
+        "m1_yogurt",
+        "m1_pavo"
+      ],
+      "almuerzo": [
+        "alm_res",
+        "alm_papa",
+        "alm_pasta"
+      ],
+      "merienda2": [
+        "m2_queso",
+        "m2_pavo",
+        "m2_tortilla"
+      ],
+      "cena": [
+        "cen_pollo",
+        "cen_omelette",
+        "cen_pinto"
+      ]
+    },
+    "martes": {
+      "desayuno": [
+        "des_platano",
+        "des_pan",
+        "des_sandwich"
+      ],
+      "merienda1": [
+        "m1_yogurt",
+        "m1_leche",
+        "m1_pavo"
+      ],
+      "almuerzo": [
+        "alm_pollo",
+        "alm_papa",
+        "alm_pasta"
+      ],
+      "merienda2": [
+        "m2_queso",
+        "m2_pavo",
+        "m2_tortilla"
+      ],
+      "cena": [
+        "cen_pescado",
+        "cen_omelette",
+        "cen_pinto"
+      ]
+    },
+    "miercoles": {
+      "desayuno": [
+        "des_mixto",
+        "des_pan",
+        "des_sandwich"
+      ],
+      "merienda1": [
+        "m1_leche",
+        "m1_yogurt",
+        "m1_pavo"
+      ],
+      "almuerzo": [
+        "alm_pescado",
+        "alm_papa",
+        "alm_pasta"
+      ],
+      "merienda2": [
+        "m2_queso",
+        "m2_pavo",
+        "m2_tortilla"
+      ],
+      "cena": [
+        "cen_pollo",
+        "cen_omelette",
+        "cen_pinto"
+      ]
+    },
+    "jueves": {
+      "desayuno": [
+        "des_tortilla",
+        "des_pan",
+        "des_sandwich"
+      ],
+      "merienda1": [
+        "m1_yogurt",
+        "m1_leche",
+        "m1_pavo"
+      ],
+      "almuerzo": [
+        "alm_molida",
+        "alm_papa",
+        "alm_pasta"
+      ],
+      "merienda2": [
+        "m2_queso",
+        "m2_pavo",
+        "m2_tortilla"
+      ],
+      "cena": [
+        "cen_pescado",
+        "cen_omelette",
+        "cen_pinto"
+      ]
+    },
+    "viernes": {
+      "desayuno": [
+        "des_pinto",
+        "des_pan",
+        "des_sandwich"
+      ],
+      "merienda1": [
+        "m1_leche",
+        "m1_yogurt",
+        "m1_pavo"
+      ],
+      "almuerzo": [
+        "alm_pollo",
+        "alm_papa",
+        "alm_pasta"
+      ],
+      "merienda2": [
+        "m2_queso",
+        "m2_pavo",
+        "m2_tortilla"
+      ],
+      "cena": [
+        "cen_pescado",
+        "cen_omelette",
+        "cen_pinto"
+      ]
+    },
+    "sabado": {
+      "desayuno": [
+        "des_platano",
+        "des_pan",
+        "des_sandwich"
+      ],
+      "merienda1": [
+        "m1_yogurt",
+        "m1_leche",
+        "m1_pavo"
+      ],
+      "almuerzo": [
+        "alm_pescado",
+        "alm_papa",
+        "alm_pasta"
+      ],
+      "merienda2": [
+        "m2_queso",
+        "m2_pavo",
+        "m2_tortilla"
+      ],
+      "cena": [
+        "cen_pollo",
+        "cen_omelette",
+        "cen_pinto"
+      ]
+    },
+    "domingo": {
+      "desayuno": [
+        "des_mixto",
+        "des_pan",
+        "des_sandwich"
+      ],
+      "merienda1": [
+        "m1_leche",
+        "m1_yogurt",
+        "m1_pavo"
+      ],
+      "almuerzo": [
+        "alm_pollo",
+        "alm_papa",
+        "alm_pasta"
+      ],
+      "merienda2": [
+        "m2_queso",
+        "m2_pavo",
+        "m2_tortilla"
+      ],
+      "cena": [
+        "cen_pescado",
+        "cen_omelette",
+        "cen_pinto"
+      ]
+    }
+  },
+  "nota_semana": "Cada tiempo tiene [opción 1, opción 2, opción 3]. Si no le sirve ninguna, ella busca un equivalente fuera de la app.",
+  "opciones": [
+    {
+      "id": "des_pinto",
+      "tiempo": "desayuno",
+      "nombre": "Gallo pinto con huevos",
+      "ingredientes": [
+        {
+          "id": "gallo_pinto",
+          "cant": 2
+        },
+        {
+          "id": "huevo",
+          "cant": 2
+        },
+        {
+          "id": "clara",
+          "cant": 2
+        },
+        {
+          "id": "aguacate",
+          "cant": 1
+        }
+      ],
+      "macros": {
+        "kcal": 394,
+        "proteina": 26,
+        "carbos": 32,
+        "grasa": 18
+      },
+      "carne_roja": false,
+      "texto": "½ tz gallo pinto + 2 huevos + 2 claras + ¼ aguacate"
+    },
+    {
+      "id": "des_platano",
+      "tiempo": "desayuno",
+      "nombre": "Plátano con huevos",
+      "ingredientes": [
+        {
+          "id": "platano",
+          "cant": 2
+        },
+        {
+          "id": "huevo",
+          "cant": 2
+        },
+        {
+          "id": "clara",
+          "cant": 2
+        },
+        {
+          "id": "aguacate",
+          "cant": 1
+        }
+      ],
+      "macros": {
+        "kcal": 356,
+        "proteina": 22,
+        "carbos": 36,
+        "grasa": 15
+      },
+      "carne_roja": false,
+      "texto": "100 g plátano maduro (freidora) + 2 huevos + 2 claras + ¼ aguacate"
+    },
+    {
+      "id": "des_mixto",
+      "tiempo": "desayuno",
+      "nombre": "Pinto, plátano y huevos",
+      "ingredientes": [
+        {
+          "id": "gallo_pinto",
+          "cant": 1
+        },
+        {
+          "id": "platano",
+          "cant": 1
+        },
+        {
+          "id": "huevo",
+          "cant": 2
+        },
+        {
+          "id": "clara",
+          "cant": 2
+        },
+        {
+          "id": "aguacate",
+          "cant": 1
+        }
+      ],
+      "macros": {
+        "kcal": 375,
+        "proteina": 24,
+        "carbos": 34,
+        "grasa": 16
+      },
+      "carne_roja": false,
+      "texto": "¼ tz gallo pinto + 50 g plátano + 2 huevos + 2 claras + ¼ aguacate"
+    },
+    {
+      "id": "des_tortilla",
+      "tiempo": "desayuno",
+      "nombre": "Tortilla, pinto y huevos",
+      "ingredientes": [
+        {
+          "id": "tortilla",
+          "cant": 1
+        },
+        {
+          "id": "gallo_pinto",
+          "cant": 1
+        },
+        {
+          "id": "huevo",
+          "cant": 2
+        },
+        {
+          "id": "clara",
+          "cant": 2
+        },
+        {
+          "id": "aguacate",
+          "cant": 1
+        }
+      ],
+      "macros": {
+        "kcal": 394,
+        "proteina": 26,
+        "carbos": 34,
+        "grasa": 17
+      },
+      "carne_roja": false,
+      "texto": "1 tortilla pequeña + ¼ tz gallo pinto + 2 huevos + 2 claras + ¼ aguacate"
+    },
+    {
+      "id": "des_pan",
+      "tiempo": "desayuno",
+      "nombre": "Pan integral con huevos",
+      "ingredientes": [
+        {
+          "id": "pan_integral",
+          "cant": 2
+        },
+        {
+          "id": "huevo",
+          "cant": 2
+        },
+        {
+          "id": "clara",
+          "cant": 2
+        },
+        {
+          "id": "aguacate",
+          "cant": 1
+        }
+      ],
+      "macros": {
+        "kcal": 394,
+        "proteina": 28,
+        "carbos": 32,
+        "grasa": 17
+      },
+      "carne_roja": false,
+      "texto": "2 reb pan integral tostado + 2 huevos + 2 claras + ¼ aguacate"
+    },
+    {
+      "id": "des_sandwich",
+      "tiempo": "desayuno",
+      "nombre": "Sándwich de pavo y queso (sin huevo)",
+      "ingredientes": [
+        {
+          "id": "pan_integral",
+          "cant": 2
+        },
+        {
+          "id": "pavo",
+          "cant": 3
+        },
+        {
+          "id": "queso",
+          "cant": 1
+        },
+        {
+          "id": "aguacate",
+          "cant": 1
+        },
+        {
+          "id": "vegetales",
+          "cant": 1
+        }
+      ],
+      "macros": {
+        "kcal": 402,
+        "proteina": 27,
+        "carbos": 38,
+        "grasa": 17
+      },
+      "carne_roja": false,
+      "texto": "2 reb pan integral + 3 tajadas jamón de pavo + 30 g queso semiduro + ¼ aguacate + tomate/lechuga"
+    },
+    {
+      "id": "m1_leche",
+      "tiempo": "merienda1",
+      "nombre": "Fruta, leche y cereal",
+      "ingredientes": [
+        {
+          "id": "fruta",
+          "cant": 1
+        },
+        {
+          "id": "leche",
+          "cant": 1
+        },
+        {
+          "id": "cereal",
+          "cant": 1
+        }
+      ],
+      "macros": {
+        "kcal": 221,
+        "proteina": 11,
+        "carbos": 44,
+        "grasa": 1
+      },
+      "carne_roja": false,
+      "texto": "1 fruta + 1 cajita leche descremada + 20 g cereal"
+    },
+    {
+      "id": "m1_yogurt",
+      "tiempo": "merienda1",
+      "nombre": "Fruta, yogurt griego y cereal",
+      "ingredientes": [
+        {
+          "id": "fruta",
+          "cant": 1
+        },
+        {
+          "id": "yogurt_griego",
+          "cant": 1
+        },
+        {
+          "id": "cereal",
+          "cant": 1
+        }
+      ],
+      "macros": {
+        "kcal": 226,
+        "proteina": 17,
+        "carbos": 38,
+        "grasa": 1
+      },
+      "carne_roja": false,
+      "texto": "1 fruta + 150 g yogurt griego natural + 20 g cereal"
+    },
+    {
+      "id": "m1_pavo",
+      "tiempo": "merienda1",
+      "nombre": "Fruta + mini sándwich de pavo",
+      "ingredientes": [
+        {
+          "id": "fruta",
+          "cant": 1
+        },
+        {
+          "id": "pan_integral",
+          "cant": 1
+        },
+        {
+          "id": "pavo",
+          "cant": 2
+        }
+      ],
+      "macros": {
+        "kcal": 184,
+        "proteina": 12,
+        "carbos": 30,
+        "grasa": 3
+      },
+      "carne_roja": false,
+      "texto": "1 fruta + 1 reb pan integral + 2 tajadas jamón de pavo"
+    },
+    {
+      "id": "m2_queso",
+      "tiempo": "merienda2",
+      "nombre": "Pan con mermelada y queso",
+      "ingredientes": [
+        {
+          "id": "pan_integral",
+          "cant": 2
+        },
+        {
+          "id": "mermelada",
+          "cant": 1
+        },
+        {
+          "id": "queso",
+          "cant": 1
+        }
+      ],
+      "macros": {
+        "kcal": 272,
+        "proteina": 14,
+        "carbos": 33,
+        "grasa": 10
+      },
+      "carne_roja": false,
+      "texto": "2 reb pan integral + 1 cdita mermelada + 30 g queso semiduro"
+    },
+    {
+      "id": "m2_pavo",
+      "tiempo": "merienda2",
+      "nombre": "Pan con jamón de pavo",
+      "ingredientes": [
+        {
+          "id": "pan_integral",
+          "cant": 2
+        },
+        {
+          "id": "pavo",
+          "cant": 2
+        }
+      ],
+      "macros": {
+        "kcal": 204,
+        "proteina": 15,
+        "carbos": 29,
+        "grasa": 4
+      },
+      "carne_roja": false,
+      "texto": "2 reb pan integral + 2 tajadas jamón de pavo"
+    },
+    {
+      "id": "m2_tortilla",
+      "tiempo": "merienda2",
+      "nombre": "Tortillas con queso",
+      "ingredientes": [
+        {
+          "id": "tortilla",
+          "cant": 2
+        },
+        {
+          "id": "queso",
+          "cant": 1
+        }
+      ],
+      "macros": {
+        "kcal": 255,
+        "proteina": 10,
+        "carbos": 33,
+        "grasa": 10
+      },
+      "carne_roja": false,
+      "texto": "2 tortillas pequeñas + 30 g queso semiduro"
+    },
+    {
+      "id": "alm_res",
+      "tiempo": "almuerzo",
+      "nombre": "Casado con res",
+      "ingredientes": [
+        {
+          "id": "vegetales",
+          "cant": 1
+        },
+        {
+          "id": "arroz",
+          "cant": 2.25
+        },
+        {
+          "id": "frijoles",
+          "cant": 1
+        },
+        {
+          "id": "res",
+          "cant": 1
+        },
+        {
+          "id": "spray",
+          "cant": 1
+        }
+      ],
+      "macros": {
+        "kcal": 501,
+        "proteina": 42,
+        "carbos": 59,
+        "grasa": 10
+      },
+      "carne_roja": true,
+      "texto": "Vegetales + ¾ tz arroz + ½ tz frijoles + 100 g trocitos de res + spray"
+    },
+    {
+      "id": "alm_molida",
+      "tiempo": "almuerzo",
+      "nombre": "Casado con carne molida",
+      "ingredientes": [
+        {
+          "id": "vegetales",
+          "cant": 1
+        },
+        {
+          "id": "arroz",
+          "cant": 2.25
+        },
+        {
+          "id": "frijoles",
+          "cant": 1
+        },
+        {
+          "id": "carne_molida",
+          "cant": 1
+        },
+        {
+          "id": "spray",
+          "cant": 1
+        }
+      ],
+      "macros": {
+        "kcal": 518,
+        "proteina": 38,
+        "carbos": 59,
+        "grasa": 14
+      },
+      "carne_roja": true,
+      "texto": "Vegetales + ¾ tz arroz + ½ tz frijoles + 100 g carne molida magra + spray"
+    },
+    {
+      "id": "alm_pescado",
+      "tiempo": "almuerzo",
+      "nombre": "Casado con pescado",
+      "ingredientes": [
+        {
+          "id": "vegetales",
+          "cant": 1
+        },
+        {
+          "id": "arroz",
+          "cant": 2.25
+        },
+        {
+          "id": "frijoles",
+          "cant": 1
+        },
+        {
+          "id": "pescado",
+          "cant": 1
+        },
+        {
+          "id": "spray",
+          "cant": 1
+        }
+      ],
+      "macros": {
+        "kcal": 451,
+        "proteina": 44,
+        "carbos": 59,
+        "grasa": 3
+      },
+      "carne_roja": false,
+      "texto": "Vegetales + ¾ tz arroz + ½ tz frijoles + 140 g pescado a la plancha + spray"
+    },
+    {
+      "id": "alm_pollo",
+      "tiempo": "almuerzo",
+      "nombre": "Casado con pollo",
+      "ingredientes": [
+        {
+          "id": "vegetales",
+          "cant": 1
+        },
+        {
+          "id": "arroz",
+          "cant": 2.25
+        },
+        {
+          "id": "frijoles",
+          "cant": 1
+        },
+        {
+          "id": "pollo",
+          "cant": 1
+        },
+        {
+          "id": "spray",
+          "cant": 1
+        }
+      ],
+      "macros": {
+        "kcal": 466,
+        "proteina": 43,
+        "carbos": 59,
+        "grasa": 5
+      },
+      "carne_roja": false,
+      "texto": "Vegetales + ¾ tz arroz + ½ tz frijoles + 100 g pechuga de pollo + spray"
+    },
+    {
+      "id": "alm_papa",
+      "tiempo": "almuerzo",
+      "nombre": "Pollo con papa y frijoles (sin arroz)",
+      "ingredientes": [
+        {
+          "id": "vegetales",
+          "cant": 1
+        },
+        {
+          "id": "papa",
+          "cant": 2.5
+        },
+        {
+          "id": "frijoles",
+          "cant": 1
+        },
+        {
+          "id": "pollo",
+          "cant": 1
+        },
+        {
+          "id": "spray",
+          "cant": 1
+        }
+      ],
+      "macros": {
+        "kcal": 513,
+        "proteina": 45,
+        "carbos": 70,
+        "grasa": 5
+      },
+      "carne_roja": false,
+      "texto": "Vegetales + 250 g papa hervida + ½ tz frijoles + 100 g pechuga de pollo + spray"
+    },
+    {
+      "id": "alm_pasta",
+      "tiempo": "almuerzo",
+      "nombre": "Pasta con atún",
+      "ingredientes": [
+        {
+          "id": "vegetales",
+          "cant": 1
+        },
+        {
+          "id": "pasta",
+          "cant": 3
+        },
+        {
+          "id": "atun",
+          "cant": 1
+        },
+        {
+          "id": "oliva",
+          "cant": 1
+        }
+      ],
+      "macros": {
+        "kcal": 495,
+        "proteina": 41,
+        "carbos": 65,
+        "grasa": 7
+      },
+      "carne_roja": false,
+      "texto": "Vegetales + 1½ tz pasta cocida + 1 lata atún en agua + 1 cdita aceite de oliva"
+    },
+    {
+      "id": "cen_pollo",
+      "tiempo": "cena",
+      "nombre": "Arroz, frijoles y pollo",
+      "ingredientes": [
+        {
+          "id": "vegetales",
+          "cant": 1
+        },
+        {
+          "id": "arroz",
+          "cant": 1.5
+        },
+        {
+          "id": "frijoles",
+          "cant": 1
+        },
+        {
+          "id": "pollo",
+          "cant": 1
+        },
+        {
+          "id": "oliva",
+          "cant": 1
+        },
+        {
+          "id": "aguacate",
+          "cant": 1
+        }
+      ],
+      "macros": {
+        "kcal": 501,
+        "proteina": 43,
+        "carbos": 50,
+        "grasa": 14
+      },
+      "carne_roja": false,
+      "texto": "Vegetales + ½ tz arroz + ½ tz frijoles + 100 g pollo + 1 cdita oliva + ¼ aguacate"
+    },
+    {
+      "id": "cen_pescado",
+      "tiempo": "cena",
+      "nombre": "Arroz, frijoles y pescado",
+      "ingredientes": [
+        {
+          "id": "vegetales",
+          "cant": 1
+        },
+        {
+          "id": "arroz",
+          "cant": 1.5
+        },
+        {
+          "id": "frijoles",
+          "cant": 1
+        },
+        {
+          "id": "pescado",
+          "cant": 1
+        },
+        {
+          "id": "oliva",
+          "cant": 1
+        },
+        {
+          "id": "aguacate",
+          "cant": 1
+        }
+      ],
+      "macros": {
+        "kcal": 486,
+        "proteina": 44,
+        "carbos": 50,
+        "grasa": 12
+      },
+      "carne_roja": false,
+      "texto": "Vegetales + ½ tz arroz + ½ tz frijoles + 140 g pescado + 1 cdita oliva + ¼ aguacate"
+    },
+    {
+      "id": "cen_omelette",
+      "tiempo": "cena",
+      "nombre": "Omelette con tortillas y frijoles",
+      "ingredientes": [
+        {
+          "id": "huevo",
+          "cant": 2
+        },
+        {
+          "id": "clara",
+          "cant": 3
+        },
+        {
+          "id": "vegetales",
+          "cant": 1
+        },
+        {
+          "id": "tortilla",
+          "cant": 2
+        },
+        {
+          "id": "frijoles",
+          "cant": 1
+        },
+        {
+          "id": "aguacate",
+          "cant": 1
+        }
+      ],
+      "macros": {
+        "kcal": 549,
+        "proteina": 37,
+        "carbos": 61,
+        "grasa": 17
+      },
+      "carne_roja": false,
+      "texto": "Omelette de 2 huevos + 3 claras con vegetales + 2 tortillas pequeñas + ½ tz frijoles + ¼ aguacate"
+    },
+    {
+      "id": "cen_pinto",
+      "tiempo": "cena",
+      "nombre": "Gallo pinto con pollo",
+      "ingredientes": [
+        {
+          "id": "gallo_pinto",
+          "cant": 3
+        },
+        {
+          "id": "pollo",
+          "cant": 1
+        },
+        {
+          "id": "vegetales",
+          "cant": 1
+        },
+        {
+          "id": "aguacate",
+          "cant": 1
+        },
+        {
+          "id": "oliva",
+          "cant": 1
+        }
+      ],
+      "macros": {
+        "kcal": 526,
+        "proteina": 42,
+        "carbos": 50,
+        "grasa": 18
+      },
+      "carne_roja": false,
+      "texto": "¾ tz gallo pinto + 100 g pollo + vegetales + ¼ aguacate + 1 cdita oliva"
+    }
+  ],
+  "ingredientes": [
+    {
+      "id": "gallo_pinto",
+      "nombre": "Gallo pinto",
+      "porcion": "¼ tz",
+      "seccion": "Granos y harinas",
+      "macros_porcion": {
+        "kcal": 80,
+        "proteina": 3,
+        "carbos": 14,
+        "grasa": 1.5
+      },
+      "unidad_compra": null,
+      "porciones_por_unidad": null,
+      "nota": "Se prepara en casa con arroz y frijoles",
+      "preparado_con": [
+        "arroz",
+        "frijoles"
+      ],
+      "bloquea": true
+    },
+    {
+      "id": "huevo",
+      "nombre": "Huevo",
+      "porcion": "1 und",
+      "seccion": "Lácteos y huevos",
+      "macros_porcion": {
+        "kcal": 72,
+        "proteina": 6.3,
+        "carbos": 0.4,
+        "grasa": 4.8
+      },
+      "unidad_compra": "Cartón de 30",
+      "porciones_por_unidad": 30,
+      "bloquea": true
+    },
+    {
+      "id": "clara",
+      "nombre": "Clara de huevo",
+      "porcion": "1 und",
+      "seccion": "Lácteos y huevos",
+      "macros_porcion": {
+        "kcal": 17,
+        "proteina": 3.6,
+        "carbos": 0.2,
+        "grasa": 0
+      },
+      "unidad_compra": null,
+      "porciones_por_unidad": null,
+      "nota": "Sale de los huevos (1 clara = 1 huevo) o de cartón de claras",
+      "fuente": "huevo",
+      "bloquea": true
+    },
+    {
+      "id": "aguacate",
+      "nombre": "Aguacate",
+      "porcion": "¼ und",
+      "seccion": "Frutas y verduras",
+      "macros_porcion": {
+        "kcal": 56,
+        "proteina": 0.7,
+        "carbos": 3,
+        "grasa": 5.2
+      },
+      "unidad_compra": "1 aguacate",
+      "porciones_por_unidad": 4,
+      "bloquea": true
+    },
+    {
+      "id": "platano",
+      "nombre": "Plátano maduro",
+      "porcion": "50 g",
+      "seccion": "Frutas y verduras",
+      "macros_porcion": {
+        "kcal": 61,
+        "proteina": 0.6,
+        "carbos": 16,
+        "grasa": 0.2
+      },
+      "unidad_compra": "1 plátano maduro",
+      "porciones_por_unidad": 4,
+      "bloquea": true
+    },
+    {
+      "id": "tortilla",
+      "nombre": "Tortilla pequeña (maíz)",
+      "porcion": "1 und (~37 g)",
+      "seccion": "Granos y harinas",
+      "macros_porcion": {
+        "kcal": 80,
+        "proteina": 2,
+        "carbos": 16,
+        "grasa": 1
+      },
+      "unidad_compra": "Paquete de 10",
+      "porciones_por_unidad": 10,
+      "bloquea": true
+    },
+    {
+      "id": "pan_integral",
+      "nombre": "Pan integral",
+      "porcion": "1 reb",
+      "seccion": "Granos y harinas",
+      "macros_porcion": {
+        "kcal": 80,
+        "proteina": 4,
+        "carbos": 14,
+        "grasa": 1
+      },
+      "unidad_compra": "Bolsa (~18 reb útiles)",
+      "porciones_por_unidad": 18,
+      "bloquea": true
+    },
+    {
+      "id": "fruta",
+      "nombre": "Fruta (porción)",
+      "porcion": "1 porción",
+      "seccion": "Frutas y verduras",
+      "macros_porcion": {
+        "kcal": 60,
+        "proteina": 0.7,
+        "carbos": 15,
+        "grasa": 0.2
+      },
+      "unidad_compra": "1 unidad / porción",
+      "porciones_por_unidad": 1,
+      "nota": "Cualquier fruta de la lista de equivalencias",
+      "bloquea": true
+    },
+    {
+      "id": "leche",
+      "nombre": "Leche descremada",
+      "porcion": "1 cajita 250 ml",
+      "seccion": "Lácteos y huevos",
+      "macros_porcion": {
+        "kcal": 85,
+        "proteina": 8.5,
+        "carbos": 12,
+        "grasa": 0.2
+      },
+      "unidad_compra": "1 cajita 250 ml",
+      "porciones_por_unidad": 1,
+      "bloquea": true
+    },
+    {
+      "id": "yogurt_griego",
+      "nombre": "Yogurt griego natural",
+      "porcion": "150 g",
+      "seccion": "Lácteos y huevos",
+      "macros_porcion": {
+        "kcal": 90,
+        "proteina": 15,
+        "carbos": 6,
+        "grasa": 0.5
+      },
+      "unidad_compra": "Envase 900 g",
+      "porciones_por_unidad": 6,
+      "bloquea": true
+    },
+    {
+      "id": "cereal",
+      "nombre": "Cereal",
+      "porcion": "20 g",
+      "seccion": "Granos y harinas",
+      "macros_porcion": {
+        "kcal": 76,
+        "proteina": 1.5,
+        "carbos": 17,
+        "grasa": 0.5
+      },
+      "unidad_compra": "Caja 400 g",
+      "porciones_por_unidad": 20,
+      "bloquea": true
+    },
+    {
+      "id": "arroz",
+      "nombre": "Arroz",
+      "porcion": "⅓ tz cocido",
+      "seccion": "Granos y harinas",
+      "macros_porcion": {
+        "kcal": 68,
+        "proteina": 1.4,
+        "carbos": 15,
+        "grasa": 0.1
+      },
+      "unidad_compra": "Bolsa 1.8 kg (crudo)",
+      "porciones_por_unidad": 90,
+      "nota": "Aprox.: 1.8 kg crudo rinde ~90 porciones de ⅓ tz cocido",
+      "bloquea": true
+    },
+    {
+      "id": "frijoles",
+      "nombre": "Frijoles",
+      "porcion": "½ tz cocidos",
+      "seccion": "Granos y harinas",
+      "macros_porcion": {
+        "kcal": 113,
+        "proteina": 7.5,
+        "carbos": 20,
+        "grasa": 0.5
+      },
+      "unidad_compra": "Bolsa 900 g (crudos)",
+      "porciones_por_unidad": 24,
+      "bloquea": true
+    },
+    {
+      "id": "res",
+      "nombre": "Trocitos de res",
+      "porcion": "100 g cocidos",
+      "seccion": "Carnes",
+      "macros_porcion": {
+        "kcal": 200,
+        "proteina": 30,
+        "carbos": 0,
+        "grasa": 8.5
+      },
+      "unidad_compra": "1 kg crudo",
+      "porciones_por_unidad": 6,
+      "bloquea": true
+    },
+    {
+      "id": "carne_molida",
+      "nombre": "Carne molida magra 90/10",
+      "porcion": "100 g cocida",
+      "seccion": "Carnes",
+      "macros_porcion": {
+        "kcal": 217,
+        "proteina": 26,
+        "carbos": 0,
+        "grasa": 12
+      },
+      "unidad_compra": "500 g crudo",
+      "porciones_por_unidad": 3,
+      "bloquea": true
+    },
+    {
+      "id": "pescado",
+      "nombre": "Pescado blanco",
+      "porcion": "140 g cocido",
+      "seccion": "Carnes",
+      "macros_porcion": {
+        "kcal": 150,
+        "proteina": 32,
+        "carbos": 0,
+        "grasa": 1.5
+      },
+      "unidad_compra": "1 kg filete crudo",
+      "porciones_por_unidad": 5,
+      "bloquea": true
+    },
+    {
+      "id": "pollo",
+      "nombre": "Pechuga de pollo",
+      "porcion": "100 g cocida",
+      "seccion": "Carnes",
+      "macros_porcion": {
+        "kcal": 165,
+        "proteina": 31,
+        "carbos": 0,
+        "grasa": 3.6
+      },
+      "unidad_compra": "1 kg pechuga cruda",
+      "porciones_por_unidad": 7,
+      "bloquea": true
+    },
+    {
+      "id": "atun",
+      "nombre": "Atún en agua",
+      "porcion": "1 lata (~120 g escurrido)",
+      "seccion": "Despensa",
+      "macros_porcion": {
+        "kcal": 130,
+        "proteina": 29,
+        "carbos": 0,
+        "grasa": 1
+      },
+      "unidad_compra": "1 lata",
+      "porciones_por_unidad": 1,
+      "bloquea": true
+    },
+    {
+      "id": "queso",
+      "nombre": "Queso semiduro",
+      "porcion": "30 g",
+      "seccion": "Lácteos y huevos",
+      "macros_porcion": {
+        "kcal": 95,
+        "proteina": 6.5,
+        "carbos": 1,
+        "grasa": 7.5
+      },
+      "unidad_compra": "500 g",
+      "porciones_por_unidad": 16,
+      "bloquea": true
+    },
+    {
+      "id": "mermelada",
+      "nombre": "Mermelada",
+      "porcion": "1 cdita",
+      "seccion": "Despensa",
+      "macros_porcion": {
+        "kcal": 17,
+        "proteina": 0,
+        "carbos": 4.3,
+        "grasa": 0
+      },
+      "unidad_compra": "Frasco 300 g",
+      "porciones_por_unidad": 60,
+      "bloquea": false
+    },
+    {
+      "id": "pavo",
+      "nombre": "Jamón de pavo",
+      "porcion": "1 tajada (~20 g)",
+      "seccion": "Carnes",
+      "macros_porcion": {
+        "kcal": 22,
+        "proteina": 3.5,
+        "carbos": 0.5,
+        "grasa": 0.75
+      },
+      "unidad_compra": "Paquete 250 g (~12 tajadas)",
+      "porciones_por_unidad": 12,
+      "bloquea": true
+    },
+    {
+      "id": "oliva",
+      "nombre": "Aceite de oliva",
+      "porcion": "1 cdita",
+      "seccion": "Despensa",
+      "macros_porcion": {
+        "kcal": 40,
+        "proteina": 0,
+        "carbos": 0,
+        "grasa": 4.5
+      },
+      "unidad_compra": "Botella 500 ml",
+      "porciones_por_unidad": 100,
+      "bloquea": false
+    },
+    {
+      "id": "spray",
+      "nombre": "Aceite en spray",
+      "porcion": "1 uso",
+      "seccion": "Despensa",
+      "macros_porcion": {
+        "kcal": 10,
+        "proteina": 0,
+        "carbos": 0,
+        "grasa": 1
+      },
+      "unidad_compra": "1 lata",
+      "porciones_por_unidad": 200,
+      "bloquea": false
+    },
+    {
+      "id": "vegetales",
+      "nombre": "Vegetales / ensalada",
+      "porcion": "1 tz (libre)",
+      "seccion": "Frutas y verduras",
+      "macros_porcion": {
+        "kcal": 25,
+        "proteina": 1.5,
+        "carbos": 5,
+        "grasa": 0
+      },
+      "unidad_compra": null,
+      "porciones_por_unidad": null,
+      "nota": "Libres; comprar según la semana",
+      "bloquea": false
+    },
+    {
+      "id": "papa",
+      "nombre": "Papa",
+      "porcion": "100 g hervida",
+      "seccion": "Frutas y verduras",
+      "macros_porcion": {
+        "kcal": 80,
+        "proteina": 2,
+        "carbos": 18,
+        "grasa": 0.1
+      },
+      "unidad_compra": "1 kg",
+      "porciones_por_unidad": 10,
+      "bloquea": true
+    },
+    {
+      "id": "pasta",
+      "nombre": "Pasta",
+      "porcion": "½ tz cocida",
+      "seccion": "Granos y harinas",
+      "macros_porcion": {
+        "kcal": 100,
+        "proteina": 3.6,
+        "carbos": 20,
+        "grasa": 0.6
+      },
+      "unidad_compra": "Paquete 500 g (crudo)",
+      "porciones_por_unidad": 16,
+      "bloquea": true
+    }
+  ],
+  "reglas": [
+    {
+      "id": "carne_roja",
+      "texto": "Carne roja máximo 2 veces por semana (ya está así en las opciones 1: lunes y jueves).",
+      "max_semana": 2
+    },
+    {
+      "id": "dia_fuerza",
+      "texto": "Lunes, martes, jueves y viernes (fuerza): +⅓ tz de arroz en la cena. Si la cena no lleva arroz, +1 tortilla o ¼ tz de gallo pinto.",
+      "dias": [
+        "lunes",
+        "martes",
+        "jueves",
+        "viernes"
+      ],
+      "extra": {
+        "id": "arroz",
+        "cant": 1
+      }
+    },
+    {
+      "id": "pre_entreno",
+      "texto": "La merienda 2 se come 60–90 min antes del gym."
+    },
+    {
+      "id": "vegetales",
+      "texto": "Vegetales libres, mínimo 1 taza por tiempo. Si queda con hambre: primero más vegetales."
+    },
+    {
+      "id": "agua_sueno",
+      "texto": "2–2.5 L de agua y 7–8 h de sueño."
+    },
+    {
+      "id": "proteina_primero",
+      "texto": "Si un día se sale del plan, que no falte la porción de proteína."
+    }
+  ],
+  "seguimiento": {
+    "peso": "En ayunas 3–4 veces por semana; mirar el promedio semanal",
+    "medidas": "Cintura y cadera cada 2 semanas",
+    "fotos": "Cada 4 semanas",
+    "ritmo_esperado": "−0.2 a −0.4 kg por semana"
+  },
+  "rutina": {
+    "semana": {
+      "lunes": "lower_a",
+      "martes": "upper_a",
+      "miercoles": "cardio",
+      "jueves": "lower_b",
+      "viernes": "upper_b",
+      "sabado": null,
+      "domingo": null
+    },
+    "nota_orden": "Si falta un día, se corre la semana sin saltarse sesiones. Nunca dos Lower seguidos.",
+    "calentamiento": "5–8 min de caminadora o bici + 1–2 series ligeras del primer ejercicio",
+    "progresion": {
+      "tipo": "doble",
+      "regla": "Al completar el tope del rango en todas las series, subir el mínimo (2.5–5 kg en barra, 1–2 kg por mancuerna) y volver al inicio del rango.",
+      "rir_objetivo": "1–2 en las últimas series",
+      "descarga": "Cada 6–8 semanas: mitad de series, mismo peso"
+    },
+    "sesiones": {
+      "lower_a": {
+        "nombre": "Lower A — Glúteo e isquios",
+        "ejercicios": [
+          {
+            "nombre": "Hip thrust con barra",
+            "series": 4,
+            "reps": "8–10",
+            "descanso_s": 150
+          },
+          {
+            "nombre": "Peso muerto rumano (barra o mancuernas)",
+            "series": 3,
+            "reps": "8–10",
+            "descanso_s": 120
+          },
+          {
+            "nombre": "Sentadilla búlgara",
+            "series": 3,
+            "reps": "10 por pierna",
+            "descanso_s": 90
+          },
+          {
+            "nombre": "Curl femoral acostada o sentada",
+            "series": 3,
+            "reps": "10–12",
+            "descanso_s": 90
+          },
+          {
+            "nombre": "Abducción de cadera en máquina",
+            "series": 3,
+            "reps": "15–20",
+            "descanso_s": 60
+          },
+          {
+            "nombre": "Plancha",
+            "series": 3,
+            "reps": "30–45 s",
+            "descanso_s": 45
+          }
+        ]
+      },
+      "upper_a": {
+        "nombre": "Upper A — Empuje y tirón horizontal",
+        "ejercicios": [
+          {
+            "nombre": "Press de banca con mancuernas",
+            "series": 3,
+            "reps": "8–10",
+            "descanso_s": 120
+          },
+          {
+            "nombre": "Remo con mancuerna a una mano",
+            "series": 3,
+            "reps": "10 por lado",
+            "descanso_s": 90
+          },
+          {
+            "nombre": "Press militar con mancuernas sentada",
+            "series": 3,
+            "reps": "8–10",
+            "descanso_s": 120
+          },
+          {
+            "nombre": "Jalón al pecho agarre neutro",
+            "series": 3,
+            "reps": "10–12",
+            "descanso_s": 90
+          },
+          {
+            "nombre": "Elevaciones laterales",
+            "series": 3,
+            "reps": "12–15",
+            "descanso_s": 60
+          },
+          {
+            "nombre": "Face pull en polea",
+            "series": 2,
+            "reps": "15",
+            "descanso_s": 60
+          }
+        ]
+      },
+      "cardio": {
+        "nombre": "Cardio + core",
+        "ejercicios": [
+          {
+            "nombre": "Caminata inclinada, bici o trote suave (zona 2)",
+            "series": 1,
+            "reps": "35–45 min",
+            "descanso_s": 0
+          },
+          {
+            "nombre": "Dead bug",
+            "series": 3,
+            "reps": "10 por lado",
+            "descanso_s": 45
+          },
+          {
+            "nombre": "Plancha lateral",
+            "series": 3,
+            "reps": "20–30 s por lado",
+            "descanso_s": 45
+          }
+        ]
+      },
+      "lower_b": {
+        "nombre": "Lower B — Cuádriceps y glúteo",
+        "ejercicios": [
+          {
+            "nombre": "Sentadilla (barra, goblet o hack)",
+            "series": 4,
+            "reps": "8–10",
+            "descanso_s": 150
+          },
+          {
+            "nombre": "Prensa de piernas, pies medios",
+            "series": 3,
+            "reps": "10–12",
+            "descanso_s": 120
+          },
+          {
+            "nombre": "Zancadas caminando",
+            "series": 3,
+            "reps": "10 por pierna",
+            "descanso_s": 90
+          },
+          {
+            "nombre": "Extensión de cuádriceps",
+            "series": 3,
+            "reps": "12–15",
+            "descanso_s": 60
+          },
+          {
+            "nombre": "Patada de glúteo en polea",
+            "series": 3,
+            "reps": "12 por pierna",
+            "descanso_s": 60
+          },
+          {
+            "nombre": "Elevación de pantorrilla",
+            "series": 3,
+            "reps": "15",
+            "descanso_s": 60
+          }
+        ]
+      },
+      "upper_b": {
+        "nombre": "Upper B — Tirón y empuje vertical + brazos",
+        "ejercicios": [
+          {
+            "nombre": "Jalón al pecho o dominadas asistidas",
+            "series": 4,
+            "reps": "8–10",
+            "descanso_s": 120
+          },
+          {
+            "nombre": "Press inclinado con mancuernas",
+            "series": 3,
+            "reps": "10",
+            "descanso_s": 120
+          },
+          {
+            "nombre": "Remo sentado en polea",
+            "series": 3,
+            "reps": "10–12",
+            "descanso_s": 90
+          },
+          {
+            "nombre": "Flexiones (en rodillas si hace falta)",
+            "series": 3,
+            "reps": "máx. con RIR 2",
+            "descanso_s": 90
+          },
+          {
+            "nombre": "Curl de bíceps con mancuernas",
+            "series": 2,
+            "reps": "12",
+            "descanso_s": 60
+          },
+          {
+            "nombre": "Extensión de tríceps en polea",
+            "series": 2,
+            "reps": "12",
+            "descanso_s": 60
+          }
+        ]
+      }
+    }
+  },
+  "aviso": "Plan elaborado con IA a partir de los alimentos de un plan de nutricionista; no está validado por una nutricionista para Nela."
+}
