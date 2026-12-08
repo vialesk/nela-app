@@ -1,0 +1,10 @@
+{
+  "name": "mi-plan",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "iconos": "node tools/generar-iconos.mjs",
+    "servir": "node tools/servidor.mjs"
+  }
+}
