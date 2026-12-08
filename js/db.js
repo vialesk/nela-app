@@ -1,6 +1,5 @@
 // Wrapper pequeño de IndexedDB.
 const NOMBRE = 'mi-plan-app';
-const VERSION = 1;
 
 /** Cada fase agrega su migración; las anteriores no se modifican. */
 const MIGRACIONES = [
@@ -9,13 +8,17 @@ const MIGRACIONES = [
     db.createObjectStore('comidas', { keyPath: ['fecha', 'tiempo'] });
     db.createObjectStore('meta');
   },
+  (db) => {
+    db.createObjectStore('entrenos', { keyPath: 'inicio' });
+    db.createObjectStore('rutinas', { keyPath: 'id' });
+  },
 ];
 
 let conexion = null;
 
 function abrir() {
   conexion ??= new Promise((resolver, rechazar) => {
-    const pedido = indexedDB.open(NOMBRE, VERSION);
+    const pedido = indexedDB.open(NOMBRE, MIGRACIONES.length);
     pedido.onupgradeneeded = (e) => MIGRACIONES.slice(e.oldVersion).forEach((m) => m(pedido.result));
     pedido.onerror = () => rechazar(pedido.error);
     pedido.onsuccess = () => {
@@ -55,11 +58,21 @@ export const leerTodo = (almacen) => transaccion([almacen], 'readonly', (s) => s
 export const guardar = (almacen, valor, clave) => transaccion([almacen], 'readwrite', (s) => s(almacen).put(valor, clave));
 export const borrar = (almacen, clave) => transaccion([almacen], 'readwrite', (s) => s(almacen).delete(clave));
 
-/** Reemplaza los datos de la usuaria; el plan guardado no se toca. */
-export const reemplazarDatos = ({ alacena, comidas, ajustes }) => transaccion(['alacena', 'comidas', 'meta'], 'readwrite', (s) => {
-  for (const [nombre, filas] of [['alacena', alacena], ['comidas', comidas]]) {
-    s(nombre).clear();
-    filas.forEach((f) => s(nombre).put(f));
-  }
-  s('meta').put(ajustes, 'ajustes');
+/** Pasa el entreno en curso al historial. */
+export const archivarEntreno = (entreno) => transaccion(['entrenos', 'meta'], 'readwrite', (s) => {
+  s('entrenos').put(entreno);
+  s('meta').delete('entrenoActivo');
 });
+
+/** Reemplaza los datos de la usuaria; el plan guardado no se toca. Sin `entrenos` (Fase 1), el gym queda igual. */
+export const reemplazarDatos = ({ alacena, comidas, ajustes, entrenos, rutinas, activo }) => transaccion(
+  ['alacena', 'comidas', 'meta', 'entrenos', 'rutinas'], 'readwrite', (s) => {
+    for (const [nombre, filas] of Object.entries({ alacena, comidas, entrenos, rutinas })) {
+      if (!filas) continue;
+      s(nombre).clear();
+      filas.forEach((f) => s(nombre).put(f));
+    }
+    s('meta').put(ajustes, 'ajustes');
+    if (activo) s('meta').put(activo, 'entrenoActivo');
+    else if (entrenos) s('meta').delete('entrenoActivo');
+  });

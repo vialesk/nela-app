@@ -1,9 +1,15 @@
 // Estado en memoria, siempre respaldado por IndexedDB: primero se guarda, luego se actualiza.
 import * as db from './db.js';
 import { erroresDelPlan, indexarPlan } from './logic/plan.js';
-import { fechaISO, HORAS_POR_DEFECTO, horasValidas } from './logic/fechas.js';
+import { diaDe, fechaISO, HORAS_POR_DEFECTO, horasValidas } from './logic/fechas.js';
+import { editarSesion, fuerzaHoy, sesionVigente } from './logic/rutina.js';
 
-export const estado = { plan: null, alacena: new Map(), comidas: [], ajustes: {} };
+export const estado = {
+  plan: null, alacena: new Map(), comidas: [], ajustes: {},
+  entrenos: [], // del más antiguo al más reciente
+  rutinas: new Map(), // solo las sesiones editadas
+  activo: null, // entreno en curso; lo maneja entreno-activo.js
+};
 
 let filasAlacena = new Map();
 let planTexto = null;
@@ -13,19 +19,24 @@ function usarPlan(crudo) {
   planTexto = JSON.stringify(crudo);
 }
 
-function usarDatos({ alacena, comidas, ajustes }) {
+function usarDatos({ alacena, comidas, ajustes, entrenos, rutinas, activo }) {
   filasAlacena = new Map(alacena.map((a) => [a.id, a]));
   estado.alacena = new Map(alacena.map((a) => [a.id, a.estado]));
   estado.comidas = comidas;
   estado.ajustes = ajustes;
+  if (!entrenos) return; // respaldo de la Fase 1: el gym queda igual
+  estado.entrenos = entrenos.toSorted((a, b) => (a.inicio < b.inicio ? -1 : 1));
+  estado.rutinas = new Map(rutinas.map((r) => [r.id, r]));
+  estado.activo = activo;
 }
 
 const ajustesNuevos = () => ({ primerUso: new Date().toISOString(), ultimoRespaldo: null, horas: null });
 
 export async function cargarDatos() {
-  const [alacena, comidas, ajustes, plan] = await Promise.all([
-    db.leerTodo('alacena'), db.leerTodo('comidas'), db.leer('meta', 'ajustes'), db.leer('meta', 'plan')]);
-  usarDatos({ alacena, comidas, ajustes: ajustes ?? ajustesNuevos() });
+  const [alacena, comidas, entrenos, rutinas, ajustes, plan, activo] = await Promise.all([
+    ...['alacena', 'comidas', 'entrenos', 'rutinas'].map(db.leerTodo),
+    ...['ajustes', 'plan', 'entrenoActivo'].map((clave) => db.leer('meta', clave))]);
+  usarDatos({ alacena, comidas, entrenos, rutinas, activo: activo ?? null, ajustes: ajustes ?? ajustesNuevos() });
   if (!ajustes) await db.guardar('meta', estado.ajustes, 'ajustes');
   if (plan && !erroresDelPlan(plan).length) usarPlan(plan);
 }
@@ -91,6 +102,7 @@ export const horas = () => (horasValidas(estado.ajustes.horas, estado.plan.tiemp
 
 export const datosParaRespaldo = () => ({
   alacena: [...filasAlacena.values()], comidas: estado.comidas, ajustes: estado.ajustes,
+  entrenos: estado.entrenos, rutinas: [...estado.rutinas.values()], activo: estado.activo,
 });
 
 export async function reemplazarDatos(datos) {
@@ -98,4 +110,21 @@ export async function reemplazarDatos(datos) {
   usarDatos(datos);
 }
 
-export const borrarDatos = () => reemplazarDatos({ alacena: [], comidas: [], ajustes: ajustesNuevos() });
+export const borrarDatos = () => reemplazarDatos({
+  alacena: [], comidas: [], ajustes: ajustesNuevos(), entrenos: [], rutinas: [], activo: null,
+});
+
+export const sesion = (id) => sesionVigente(estado.plan, estado.rutinas, id);
+
+export async function guardarRutina(id, ejercicios) {
+  const fila = editarSesion(estado.plan, id, ejercicios);
+  await db.guardar('rutinas', fila);
+  estado.rutinas.set(id, fila);
+}
+
+export async function restaurarRutina(id) {
+  await db.borrar('rutinas', id);
+  estado.rutinas.delete(id);
+}
+
+export const fuerzaDeHoy = (ahora) => fuerzaHoy(estado.plan, estado.entrenos, estado.activo, fechaISO(ahora), diaDe(ahora));
