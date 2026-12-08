@@ -59,6 +59,31 @@ export function confirmar({ titulo: t, texto, si, peligro = false }) {
   });
 }
 
+/** Modal para escribir un texto corto. Resuelve el texto, o null si se cancela. `validar` devuelve un error o null. */
+export function pedirTexto({ titulo: t, texto, si, validar = () => null }) {
+  return new Promise((resolver) => {
+    let resultado = null;
+    const campo = h('input', { type: 'text', 'aria-label': 'Nombre', autocomplete: 'off', maxlength: 80 });
+    const error = h('p', { class: 'error', role: 'alert' });
+    const enviar = (e) => {
+      e.preventDefault();
+      const valor = campo.value.replace(/\s+/g, ' ').trim();
+      error.textContent = valor ? validar(valor) ?? '' : 'Escriba un nombre.';
+      if (error.textContent) return;
+      resultado = valor;
+      d.close();
+    };
+    const d = h('dialog', { 'aria-labelledby': 'modal-titulo', onclose: () => { resolver(resultado); d.remove(); } },
+      h('form', { onsubmit: enviar }, h('h2', { id: 'modal-titulo' }, t), h('p', { class: 'suave' }, texto), campo, error,
+        h('div', { class: 'fila' },
+          h('button', { type: 'button', class: 'boton', onclick: () => d.close() }, 'Cancelar'),
+          h('button', { type: 'submit', class: 'boton principal' }, si))));
+    document.body.append(d);
+    d.showModal();
+    campo.focus();
+  });
+}
+
 const ESTADOS_OPCION = { lista: ['✅', 'Lista'], falta_uno: ['⚠️', 'Falta 1'], faltan_varios: ['❌', 'Faltan varios'] };
 export const ESTADOS_INGREDIENTE = { hay: ['✅', 'Hay'], poco: ['🟡', 'Poco'], no_hay: ['❌', 'No hay'], sin_revisar: ['❔', 'Sin revisar'] };
 
