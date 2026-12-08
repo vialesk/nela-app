@@ -87,8 +87,44 @@ details[open] > summary::after { content: "−"; }
 #pestanas a span { font-size: 1.3rem; line-height: 1.2; }
 #pestanas a[aria-current] { color: var(--acento); font-weight: 700; box-shadow: inset 0 3px var(--acento); }
 
-#avisos { position: fixed; inset: auto 0 calc(env(safe-area-inset-bottom) + var(--barra) + .5rem); padding: 0 1rem; pointer-events: none; }
+#flotante { position: fixed; inset: auto 0 calc(env(safe-area-inset-bottom) + var(--barra) + .5rem); display: grid; gap: .5rem; padding: 0 1rem; pointer-events: none; }
 .toast { display: flex; align-items: center; justify-content: space-between; gap: .75rem; max-width: 32rem; margin: 0 auto; padding: .75rem 1rem; border-radius: 12px; background: var(--texto); color: var(--fondo); box-shadow: 0 4px 16px #0004; pointer-events: auto; }
 .toast .boton { width: auto; margin: 0; border-color: currentColor; color: inherit; }
+#descanso:empty { display: none; }
+#descanso { width: 100%; max-width: 32rem; margin: 0 auto; padding: .6rem .75rem; border: 2px solid var(--acento); border-radius: 16px; background: var(--tarjeta); box-shadow: 0 4px 16px #0004; pointer-events: auto; }
+#descanso.corriendo { display: flex; align-items: center; gap: .4rem; }
+#descanso.corriendo .boton { margin: 0; padding: .4rem .2rem; font-size: .95rem; }
+#descanso.terminado { padding: 1.25rem 1rem; background: var(--acento); color: var(--sobre-acento); text-align: center; }
+#descanso.terminado .boton { border-color: currentColor; background: transparent; color: inherit; }
+#descanso.terminado .principal { background: var(--sobre-acento); color: var(--acento); }
+.fin { margin: 0; font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+.con-descanso main { padding-bottom: calc(env(safe-area-inset-bottom) + var(--barra) + 12rem); }
+.cuenta { flex: none; min-width: 4.5rem; font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.cabecera { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; margin: calc(-1 * (env(safe-area-inset-top) + .75rem)) -1rem 0; padding: calc(env(safe-area-inset-top) + .4rem) 1rem .4rem; background: var(--fondo); border-bottom: 1px solid var(--borde); }
+.cabecera .boton { width: auto; margin: 0; padding: .4rem 1.25rem; }
+.ejercicio { margin-inline: -.5rem; padding: 1rem .75rem; scroll-margin-top: calc(env(safe-area-inset-top) + 4.5rem); }
+.ejercicio h2 a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration-color: var(--borde); text-underline-offset: .2em; }
+table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0 .3rem; text-align: center; }
+thead th { color: var(--suave); font-size: .8rem; font-weight: 600; }
+th:first-child { width: 2.6rem; }
+th:nth-child(2) { width: 28%; }
+th:last-child { width: 3.1rem; }
+td { padding: 0 .15rem; }
+tr.hecha > * { background: var(--ok); }
+.previa { color: var(--suave); font-size: .9rem; }
+td input { width: 100%; min-height: 44px; padding: .3rem .1rem; border: 1px solid var(--borde); border-radius: 10px; background: var(--tarjeta); text-align: center; }
+input::placeholder, textarea::placeholder { color: var(--suave); opacity: .75; }
+[aria-invalid] { border: 2px solid var(--peligro) !important; }
+.marca { margin: 0; min-height: 44px; padding: 0; }
+.marca[aria-pressed="true"] { background: var(--acento); color: var(--sobre-acento); }
+textarea, dialog input, .campos input { width: 100%; min-height: 46px; padding: .5rem .6rem; border: 1px solid var(--borde); border-radius: 12px; background: var(--tarjeta); color: inherit; font: inherit; }
+.campos { display: grid; grid-template-columns: 1fr 2fr 1.4fr; gap: .5rem; align-items: end; margin-top: .5rem; }
+.series { list-style: none; margin: .4rem 0 0; padding: 0; }
+.series li { display: flex; justify-content: space-between; gap: 1rem; padding: .25rem 0; }
+.datos { display: flex; justify-content: space-between; gap: .5rem; margin: 0 0 .5rem; }
+.datos dt { color: var(--suave); font-size: .875rem; }
+.datos dd { margin: 0; font-size: 1.3rem; font-weight: 700; }
+
 dialog { width: calc(100% - 2rem); max-width: 24rem; border: 0; border-radius: 18px; padding: 1.25rem; background: var(--tarjeta); color: var(--texto); }
 dialog::backdrop { background: #0008; }
