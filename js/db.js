@@ -12,6 +12,10 @@ const MIGRACIONES = [
     db.createObjectStore('entrenos', { keyPath: 'inicio' });
     db.createObjectStore('rutinas', { keyPath: 'id' });
   },
+  (db) => {
+    db.createObjectStore('pesos', { keyPath: 'fecha' });
+    db.createObjectStore('medidas', { keyPath: 'fecha' });
+  },
 ];
 
 let conexion = null;
@@ -75,10 +79,13 @@ export const archivarEntreno = (entreno) => transaccion(['entrenos', 'meta'], 'r
   s('meta').delete('entrenoActivo');
 });
 
-/** Reemplaza los datos de la usuaria; el plan guardado no se toca. Sin `entrenos` (Fase 1), el gym queda igual. */
-export const reemplazarDatos = ({ alacena, comidas, ajustes, entrenos, rutinas, activo }) => transaccion(
-  ['alacena', 'comidas', 'meta', 'entrenos', 'rutinas'], 'readwrite', (s) => {
-    for (const [nombre, filas] of Object.entries({ alacena, comidas, entrenos, rutinas })) {
+/**
+ * Reemplaza los datos de la usuaria; el plan guardado no se toca.
+ * Lo que un respaldo viejo no trae (gym en el formato 1, peso y medidas antes del 3) queda igual.
+ */
+export const reemplazarDatos = ({ alacena, comidas, ajustes, entrenos, rutinas, activo, pesos, medidas }) => transaccion(
+  ['alacena', 'comidas', 'meta', 'entrenos', 'rutinas', 'pesos', 'medidas'], 'readwrite', (s) => {
+    for (const [nombre, filas] of Object.entries({ alacena, comidas, entrenos, rutinas, pesos, medidas })) {
       if (!filas) continue;
       s(nombre).clear();
       filas.forEach((f) => s(nombre).put(f));

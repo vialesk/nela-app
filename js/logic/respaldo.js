@@ -1,9 +1,10 @@
 // Formato y validación del respaldo. Sin DOM.
 import { esHora } from './fechas.js';
 import { filaCompleta } from './entreno.js';
+import { enRango, esFecha, LIMITES } from './progreso.js';
 
 export const APP = 'mi-plan';
-export const FORMATO = 2; // 1: comidas y alacena (Fase 1); 2: agrega el gym
+export const FORMATO = 3; // 1: comidas y alacena; 2: agrega el gym; 3: agrega peso y medidas
 export const DIAS_RECORDATORIO = 14;
 const ESTADOS = ['hay', 'poco', 'no_hay'];
 
@@ -20,7 +21,8 @@ const comidaOk = (c) => /^\d{4}-\d{2}-\d{2}$/.test(c?.fecha) && texto(c.tiempo) 
   && (c.descontado == null || (typeof c.descontado === 'object' && Object.values(c.descontado).every(noNegativo)));
 const ajustesOk = (a) => a && typeof a === 'object' && momento(a.primerUso)
   && (a.ultimoRespaldo == null || momento(a.ultimoRespaldo))
-  && (a.horas == null || (typeof a.horas === 'object' && Object.values(a.horas).every(esHora)));
+  && (a.horas == null || (typeof a.horas === 'object' && Object.values(a.horas).every(esHora)))
+  && (a.medidasDespues == null || esFecha(a.medidasDespues));
 
 const entero = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
 const numeroONulo = (v) => v == null || (Number.isFinite(v) && v >= 0);
@@ -36,6 +38,12 @@ const gymOk = (d) => Array.isArray(d.entrenos) && d.entrenos.every((e) => entren
     && Array.isArray(r.ejercicios) && r.ejercicios.length > 0 && r.ejercicios.every(objetivoOk))
   && (d.activo === null || (entrenoOk(d.activo) && (d.activo.descanso == null || Number.isFinite(d.activo.descanso.fin))));
 
+const registroOk = (r) => esFecha(r?.fecha) && momento(r.hora);
+const pesoOk = (p) => registroOk(p) && enRango(p.kg, LIMITES.kg);
+const medidaOk = (m) => registroOk(m) && (m.cintura != null || m.cadera != null)
+  && ['cintura', 'cadera'].every((c) => m[c] == null || enRango(m[c], LIMITES.cm));
+const progresoOk = (d) => Array.isArray(d.pesos) && d.pesos.every(pesoOk) && Array.isArray(d.medidas) && d.medidas.every(medidaOk);
+
 /** Lee el texto de un respaldo. Lanza un Error con mensaje para mostrar si no sirve. */
 export function leerRespaldo(contenido) {
   let r;
@@ -45,7 +53,8 @@ export function leerRespaldo(contenido) {
   const d = r.datos;
   const completo = momento(r.exportado) && Array.isArray(d?.alacena) && Array.isArray(d.comidas)
     && d.alacena.every(alacenaOk) && d.comidas.every(comidaOk) && ajustesOk(d.ajustes)
-    && (r.formato === 1 || gymOk(d));
+    && (r.formato === 1 || gymOk(d))
+    && (r.formato < 3 || progresoOk(d));
   if (!completo) throw new Error('El respaldo está incompleto o dañado. No se cambió nada.');
   return r;
 }

@@ -5,6 +5,7 @@ import { diaDe, fechaISO, HORAS_POR_DEFECTO, horasValidas } from './logic/fechas
 import { editarSesion, fuerzaHoy, sesionVigente } from './logic/rutina.js';
 import { HORIZONTES } from './logic/compras.js';
 import { conPorciones, descontar, devolver } from './logic/consumo.js';
+import { DIAS_POSPONER, sumarDias } from './logic/progreso.js';
 
 export const estado = {
   plan: null, alacena: new Map(), comidas: [], ajustes: {},
@@ -12,7 +13,11 @@ export const estado = {
   rutinas: new Map(), // solo las sesiones editadas
   activo: null, // entreno en curso; lo maneja entreno-activo.js
   compra: null, // { horizonte, marcados }: casillas de la compra en curso; no va en el respaldo
+  pesos: [], // por fecha, del más antiguo al más reciente
+  medidas: [],
 };
+
+const porFecha = (lista) => lista.toSorted((a, b) => (a.fecha < b.fecha ? -1 : 1));
 
 const compraNueva = () => ({ horizonte: HORIZONTES[0], marcados: [] });
 
@@ -24,7 +29,9 @@ function usarPlan(crudo) {
   planTexto = JSON.stringify(crudo);
 }
 
-function usarDatos({ alacena, comidas, ajustes, entrenos, rutinas, activo }) {
+function usarDatos({ alacena, comidas, ajustes, entrenos, rutinas, activo, pesos, medidas }) {
+  if (pesos) estado.pesos = porFecha(pesos); // los respaldos anteriores al formato 3 no traen peso ni medidas
+  if (medidas) estado.medidas = porFecha(medidas);
   filasAlacena = new Map(alacena.map((a) => [a.id, a]));
   estado.alacena = new Map(alacena.map((a) => [a.id, a.estado]));
   estado.comidas = comidas;
@@ -38,11 +45,11 @@ function usarDatos({ alacena, comidas, ajustes, entrenos, rutinas, activo }) {
 const ajustesNuevos = () => ({ primerUso: new Date().toISOString(), ultimoRespaldo: null, horas: null });
 
 export async function cargarDatos() {
-  const [alacena, comidas, entrenos, rutinas, ajustes, plan, activo, compra] = await Promise.all([
-    ...['alacena', 'comidas', 'entrenos', 'rutinas'].map(db.leerTodo),
+  const [alacena, comidas, entrenos, rutinas, pesos, medidas, ajustes, plan, activo, compra] = await Promise.all([
+    ...['alacena', 'comidas', 'entrenos', 'rutinas', 'pesos', 'medidas'].map(db.leerTodo),
     ...['ajustes', 'plan', 'entrenoActivo', 'compra'].map((clave) => db.leer('meta', clave))]);
   estado.compra = compra ?? compraNueva();
-  usarDatos({ alacena, comidas, entrenos, rutinas, activo: activo ?? null, ajustes: ajustes ?? ajustesNuevos() });
+  usarDatos({ alacena, comidas, entrenos, rutinas, pesos, medidas, activo: activo ?? null, ajustes: ajustes ?? ajustesNuevos() });
   if (!ajustes) await db.guardar('meta', estado.ajustes, 'ajustes');
   if (plan && !erroresDelPlan(plan).length) usarPlan(plan);
 }
@@ -174,6 +181,7 @@ export const horas = () => (horasValidas(estado.ajustes.horas, estado.plan.tiemp
 export const datosParaRespaldo = () => ({
   alacena: [...filasAlacena.values()], comidas: estado.comidas, ajustes: estado.ajustes,
   entrenos: estado.entrenos, rutinas: [...estado.rutinas.values()], activo: estado.activo,
+  pesos: estado.pesos, medidas: estado.medidas,
 });
 
 /** Al importar o borrar, la compra en curso se descarta: sus casillas eran de otros datos. */
@@ -184,7 +192,7 @@ export async function reemplazarDatos(datos) {
 }
 
 export const borrarDatos = () => reemplazarDatos({
-  alacena: [], comidas: [], ajustes: ajustesNuevos(), entrenos: [], rutinas: [], activo: null,
+  alacena: [], comidas: [], ajustes: ajustesNuevos(), entrenos: [], rutinas: [], activo: null, pesos: [], medidas: [],
 });
 
 export async function guardarEntreno(entreno) {
@@ -196,6 +204,20 @@ export async function borrarEntreno(inicio) {
   await db.borrar('entrenos', inicio);
   estado.entrenos = estado.entrenos.filter((e) => e.inicio !== inicio);
 }
+
+/** Peso o medidas: un registro por fecha; guardar en la misma fecha lo reemplaza. */
+export async function guardarRegistro(almacen, registro) {
+  const fila = { ...registro, hora: new Date().toISOString() };
+  await db.guardar(almacen, fila);
+  estado[almacen] = porFecha([...estado[almacen].filter((r) => r.fecha !== fila.fecha), fila]);
+}
+
+export async function borrarRegistro(almacen, fecha) {
+  await db.borrar(almacen, fecha);
+  estado[almacen] = estado[almacen].filter((r) => r.fecha !== fecha);
+}
+
+export const posponerMedidas = (hoy) => guardarAjustes({ medidasDespues: sumarDias(hoy, DIAS_POSPONER) });
 
 export const sesion = (id) => sesionVigente(estado.plan, estado.rutinas, id);
 
