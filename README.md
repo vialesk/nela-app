@@ -2,7 +2,7 @@
 
 App instalable en iPhone para ver qué comer en cada tiempo, saber si hay ingredientes en la alacena, armar la lista de compras, registrar los entrenos del gym y seguir el peso y las medidas. Funciona sin conexión y sin servidor: los datos de uso quedan solo en el teléfono.
 
-**Estado:** las cinco fases están hechas; la Fase 5 es el rediseño visual al estilo iOS. Falta la prueba conjunta en iPhone (ver la lista al final). Los planes aprobados de cada fase, desde la 2, están en `docs/`.
+**Estado:** las cinco fases están hechas; la Fase 5 es el rediseño visual al estilo iOS y la 5b, la paleta propia. Falta la prueba conjunta en iPhone (ver la lista al final). Los planes aprobados de cada fase, desde la 2, están en `docs/`.
 
 ## Instalar en el iPhone
 
@@ -69,7 +69,8 @@ npm run iconos   vuelve a generar icons/
 - `js/entreno-activo.js`: entreno en curso, descanso, sonido y pantalla encendida.
 - `js/vistas/grafico.js`: gráfico de peso en SVG propio, sin librerías.
 - `js/iconos.js`: íconos propios en SVG (24×24, trazo redondeado). No use SF Symbols ni recursos de Apple: su licencia no permite usarlos en la web.
-- `css/app.css`: estilo iOS por capas (colores y tipos, base, componentes, vidrio, animación, preferencias de accesibilidad). El vidrio va solo en barras, sheets y elementos flotantes.
+- `css/app.css`: estilo iOS por capas (colores y tipos, base, componentes, superficies de color, vidrio, animación, preferencias de accesibilidad). El vidrio va solo en la barra superior, sheets y avisos; la barra de pestañas es sólida.
+- Paleta: Lead #202022 (texto y acento), Cascading White #F6F6F6 (fondo), Chinese Silver #E0DBF3 y Crunch #F3BA60 (superficies destacadas, siempre con texto Lead), Dreamland #B6B1C0 (separadores y fondos inactivos) y Warm Haze #736A6A (texto secundario, solo sobre blanco o #F6F6F6). Verde y rojo quedan para los estados ✅ y ❌.
 - `tests/contraste.test.js`: revisa que los colores de `css/app.css` cumplan contraste AA en modo claro y oscuro, también el texto sobre vidrio con el peor color que pueda pasar por debajo. Si cambia un color o la opacidad del vidrio (`--vidrio-alfa`), corra `npm test`.
 
 ## Prueba en el iPhone (unos 25 minutos)
@@ -85,7 +86,9 @@ Ninguna fase se ha probado todavía en un iPhone; probar en Android no cierra es
 
 **1b. Estilo iOS (4 min)**
 
-- [ ] La barra de pestañas flota como cápsula de vidrio y el contenido pasa por debajo; el último elemento de cada pantalla se ve completo.
+- [ ] La barra de pestañas flota como cápsula oscura; la pestaña activa es una cápsula blanca con su nombre, que se estira al cambiar de pestaña. El último elemento de cada pantalla se ve completo.
+- [ ] Con texto más grande, si el nombre de la pestaña no cabe, se muestran solo los íconos. VoiceOver lee el nombre de cada pestaña.
+- [ ] En Hoy, la comida de ahora (si falta registrarla) va en amarillo (Crunch); el entreno en curso y el aviso de medidas van en lila (Silver).
 - [ ] Al bajar en Hoy o Alacena, el título grande pasa a la barra de arriba y el contenido se desvanece bajo ella.
 - [ ] Entrar a un detalle se desliza desde la derecha y «‹ Atrás» vuelve deslizando; cambiar de pestaña solo funde.
 - [ ] En Alacena, la píldora de Inventario/Compras y la de 15/7 días se deslizan.

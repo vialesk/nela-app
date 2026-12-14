@@ -70,3 +70,16 @@ Solo cambia la presentación, igual que en la Fase 5. No se tocan la lógica, lo
    - el cambio anima el ancho de la cápsula, salvo con movimiento reducido;
    - con texto grande, si el nombre no cabe, se muestra solo el ícono.
 4. **Tarjeta en Crunch:** la del tiempo de comida actual, si no está registrado.
+
+## Resultado
+
+- **Capturas:** en `docs/capturas-fase-5b/` están las mismas 7 vistas de la Fase 5 en claro y oscuro a 390 px, más `hoy-ahora`: Hoy a las 10:15, con la tarjeta de la merienda en Crunch.
+- **Contraste:**
+  - `tests/contraste.test.js` revisa los pares de la paleta, el vidrio en el peor caso y que no haya texto blanco sobre Silver, Crunch o Dreamland ni Warm Haze sobre Silver.
+  - Además, en Chrome se midió el contraste real de cada texto visible en 11 pantallas, en claro y oscuro: todo pasa AA.
+- **Pestañas:**
+  - los íconos tienen tamaño fijo, 24 px, como en iOS;
+  - con texto al 100 % el nombre de la pestaña activa cabe; desde el 150 % «Comidas» y «Alacena» ya no caben, así que se muestran solo íconos, sin cortes;
+  - la cápsula anima su ancho, salvo con movimiento reducido.
+- **Texto secundario en superficies de color:** sobre Silver y Crunch se usa #4A4450 (7.0:1 y 5.4:1), nunca Warm Haze.
+- `VERSION` 2.1.0.
