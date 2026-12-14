@@ -5,6 +5,8 @@ import { avisar, boton, h } from './ui.js';
 import { vistaHoy } from './vistas/hoy.js';
 import { vistaAhora, vistaComidas, vistaOpcion } from './vistas/comidas.js';
 import { vistaAlacena, vistaRevisar } from './vistas/alacena.js';
+import { vistaCompras } from './vistas/compras.js';
+import { vistaCorregirEntreno } from './vistas/corregir-entreno.js';
 import { vistaGym, vistaSesion } from './vistas/gym.js';
 import { vistaEntreno, vistaTerminar } from './vistas/entreno.js';
 import { vistaEjercicio, vistaHistorial } from './vistas/historial.js';
@@ -21,6 +23,7 @@ const RUTAS = {
   opcion: { vista: vistaOpcion, desde: ['hoy', 'comidas'] },
   alacena: { vista: vistaAlacena, pestana: 'alacena' },
   revisar: { vista: vistaRevisar, pestana: 'alacena' },
+  compras: { vista: vistaCompras, pestana: 'alacena' },
   gym: { vista: vistaGym, pestana: 'gym' },
   sesion: { vista: vistaSesion, pestana: 'gym', texto: 'Sesión' },
   editar: { vista: vistaEditarRutina, pestana: 'gym' },
@@ -28,6 +31,7 @@ const RUTAS = {
   terminar: { vista: vistaTerminar, pestana: 'gym' },
   historial: { vista: vistaHistorial, pestana: 'gym', texto: 'Entreno' },
   ejercicio: { vista: vistaEjercicio, pestana: 'gym', desde: ['gym'] },
+  corregir: { vista: vistaCorregirEntreno, pestana: 'gym' },
 };
 
 const contenedor = document.getElementById('vista');
