@@ -205,11 +205,15 @@ export async function borrarEntreno(inicio) {
   estado.entrenos = estado.entrenos.filter((e) => e.inicio !== inicio);
 }
 
-/** Peso o medidas: un registro por fecha; guardar en la misma fecha lo reemplaza. */
-export async function guardarRegistro(almacen, registro) {
+/**
+ * Peso o medidas: un registro por fecha; guardar en la misma fecha lo reemplaza.
+ * Al corregir un registro y cambiarle la fecha, `anterior` es la fecha que se deja.
+ */
+export async function guardarRegistro(almacen, registro, anterior = null) {
   const fila = { ...registro, hora: new Date().toISOString() };
-  await db.guardar(almacen, fila);
-  estado[almacen] = porFecha([...estado[almacen].filter((r) => r.fecha !== fila.fecha), fila]);
+  const quitar = anterior && anterior !== fila.fecha ? anterior : null;
+  await db.escribir([{ almacen, valor: fila }, ...(quitar ? [{ almacen, borrar: quitar }] : [])]);
+  estado[almacen] = porFecha([...estado[almacen].filter((r) => r.fecha !== fila.fecha && r.fecha !== quitar), fila]);
 }
 
 export async function borrarRegistro(almacen, fecha) {

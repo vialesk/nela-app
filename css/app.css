@@ -142,3 +142,27 @@ label.compra:has(input:checked) .nombre { text-decoration: line-through; }
 
 dialog { width: calc(100% - 2rem); max-width: 24rem; border: 0; border-radius: 18px; padding: 1.25rem; background: var(--tarjeta); color: var(--texto); }
 dialog::backdrop { background: #0008; }
+
+/* Fase 4: peso, medidas y resumen */
+.registro .campos { display: flex; flex-wrap: wrap; gap: .5rem; }
+.registro .campos label { flex: 1 1 8rem; display: flex; flex-direction: column; gap: .2rem; }
+.registro input { min-height: 44px; font: inherit; }
+.grande { font-size: 1.15rem; font-weight: 600; }
+.grafico { width: 100%; height: auto; display: block; margin: .5rem 0; }
+.grafico .guia { stroke: var(--borde); stroke-width: 1; }
+.grafico .eje { fill: var(--suave); font-size: 11px; }
+.grafico .banda, .muestra.banda { fill: var(--acento); fill-opacity: .14; background: color-mix(in srgb, var(--acento) 14%, transparent); }
+.grafico .p-dia, .muestra.p-dia { fill: var(--suave); fill-opacity: .45; background: color-mix(in srgb, var(--suave) 45%, transparent); }
+.grafico .promedio { fill: none; stroke: var(--acento); stroke-width: 2.5; stroke-linejoin: round; }
+.grafico .p-semana, .muestra.p-semana { fill: var(--acento); stroke: var(--tarjeta); stroke-width: 1.5; background: var(--acento); }
+.grafico .p-semana.p-pocos, .muestra.p-pocos { fill: var(--tarjeta); stroke: var(--acento); stroke-width: 2; background: transparent; border: 2px solid var(--acento); }
+.leyenda { display: flex; flex-wrap: wrap; gap: .3rem 1rem; list-style: none; padding: 0; margin: 0 0 .5rem; font-size: .9rem; }
+.leyenda li { display: flex; align-items: center; gap: .4rem; }
+.muestra { flex: none; box-sizing: border-box; padding: 0; display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; }
+.muestra.banda { border-radius: 2px; }
+.datos-semana { width: 100%; border-collapse: collapse; margin: .5rem 0; }
+.datos-semana th, .datos-semana td { text-align: left; padding: .3rem .2rem; border-bottom: 1px solid var(--borde); }
+.resumen { list-style: none; padding: 0; margin: 0; }
+.resumen li { display: flex; align-items: baseline; gap: .5rem; padding: .35rem 0; border-bottom: 1px solid var(--borde); }
+.resumen li span:nth-child(2) { flex: 1; }
+.resumen li:last-child { border-bottom: 0; }

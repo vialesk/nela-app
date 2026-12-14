@@ -7,6 +7,7 @@ import { vistaAhora, vistaComidas, vistaOpcion } from './vistas/comidas.js';
 import { vistaAlacena, vistaRevisar } from './vistas/alacena.js';
 import { vistaCompras } from './vistas/compras.js';
 import { vistaCorregirEntreno } from './vistas/corregir-entreno.js';
+import { vistaProgreso } from './vistas/progreso.js';
 import { vistaGym, vistaSesion } from './vistas/gym.js';
 import { vistaEntreno, vistaTerminar } from './vistas/entreno.js';
 import { vistaEjercicio, vistaHistorial } from './vistas/historial.js';
@@ -18,6 +19,7 @@ import { vistaAjustes } from './vistas/ajustes.js';
 const RUTAS = {
   hoy: { vista: vistaHoy, pestana: 'hoy', texto: 'Hoy' },
   ajustes: { vista: vistaAjustes, pestana: 'hoy' },
+  progreso: { vista: vistaProgreso, pestana: 'hoy' },
   comidas: { vista: vistaComidas, pestana: 'comidas', texto: 'Comidas' },
   ahora: { vista: vistaAhora, pestana: 'comidas', texto: '¿Qué puedo comer ahora?' },
   opcion: { vista: vistaOpcion, desde: ['hoy', 'comidas'] },
