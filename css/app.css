@@ -1,18 +1,22 @@
 /*
-  Estilo iOS (Liquid Glass aproximado con CSS).
-  Capas: 1) colores y tipos  2) base  3) componentes  4) vidrio  5) animación  6) preferencias de accesibilidad.
-  Los colores son los del sistema de iOS; para texto se usan sus variantes de contraste aumentado.
+  Estilo iOS (Liquid Glass aproximado con CSS) con la paleta propia de la app.
+  Capas: 1) colores y tipos  2) base  3) componentes  3b) superficies de color  4) vidrio  5) animación  6) preferencias de accesibilidad.
+  Paleta: Lead #202022 (texto y acento), Cascading White #F6F6F6, Chinese Silver #E0DBF3, Crunch #F3BA60,
+  Dreamland #B6B1C0 (separadores y fondos inactivos) y Warm Haze #736A6A (texto secundario solo sobre blanco o #F6F6F6).
+  Sobre Silver, Crunch y Dreamland el texto siempre es Lead (--sobre-color). Verde y rojo de estado: los AA de la Fase 5.
   tests/contraste.test.js lee estas variables: mantenga el formato «--nombre: #RRGGBB».
 */
 
 /* 1. Colores y tipos */
 :root {
   color-scheme: light dark;
-  --fondo: #F2F2F7; --tarjeta: #FFFFFF; --texto: #000000; --suave: #636366; --borde: #C6C6C8;
-  --relleno: #EBEBF0; --segmento: #E3E3E8;
-  --acento: #1F7A34; --sobre-acento: #FFFFFF; --tinte: #E3F3E6; --peligro: #D70015; --naranja: #C93400; --enlace: #0040DD;
-  --ok: #E3F3E6; --medio: #FFEFD9; --falta: #FEECEC; --sobre-peligro: #FFFFFF;
-  --vidrio-base: #F9F9FB; --vidrio-alfa: 88%; --texto-vidrio: #3C3C43;
+  --silver: #E0DBF3; --crunch: #F3BA60; --dreamland: #B6B1C0; --sobre-color: #202022; --sobre-color-2: #4A4450;
+  --fondo: #F6F6F6; --tarjeta: #FFFFFF; --texto: #202022; --suave: #736A6A; --borde: #B6B1C0; --contorno: #736A6A;
+  --relleno: #F0EFF3; --segmento: #E9E7EE;
+  --acento: #202022; --sobre-acento: #FFFFFF; --tinte: #E0DBF3; --peligro: #D70015; --enlace: #202022; --verde: #1F7A34; --foco: #202022;
+  --ok: #E3F3E6; --medio: #F3BA60; --falta: #FEECEC; --sobre-peligro: #FFFFFF;
+  --pestanas-fondo: #202022; --pestanas-icono: #B6B1C0; --pestana-activa: #FFFFFF;
+  --vidrio-base: #F6F6F6; --vidrio-alfa: 88%; --texto-vidrio: #202022;
   --vidrio-borde: rgb(0 0 0 / .14); --vidrio-brillo: rgb(255 255 255 / .75); --pildora: rgb(0 0 0 / .07);
   --sombra: 0 8px 28px rgb(0 0 0 / .12);
   --vidrio: color-mix(in srgb, var(--vidrio-base) var(--vidrio-alfa), transparent);
@@ -34,11 +38,12 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --fondo: #000000; --tarjeta: #1C1C1E; --texto: #FFFFFF; --suave: #98989F; --borde: #38383A;
-    --relleno: #2C2C2E; --segmento: #262629;
-    --acento: #30D158; --sobre-acento: #000000; --tinte: #12301B; --peligro: #FF6961; --naranja: #FFB340; --enlace: #409CFF;
-    --ok: #12301B; --medio: #3A2A0E; --falta: #3D1617; --sobre-peligro: #000000;
-    --vidrio-base: #1E1E20; --vidrio-alfa: 88%; --texto-vidrio: #C7C7CC;
+    --fondo: #202022; --tarjeta: #2C2C30; --texto: #F6F6F6; --suave: #B6B1C0; --borde: #4F4D54; --contorno: #B6B1C0;
+    --relleno: #3A3A40; --segmento: #34343A;
+    --acento: #F6F6F6; --sobre-acento: #202022; --tinte: #E0DBF3; --peligro: #FF6961; --enlace: #F6F6F6; --verde: #30D158; --foco: #F3BA60;
+    --ok: #12301B; --medio: #F3BA60; --falta: #3D1617; --sobre-peligro: #202022;
+    --pestanas-fondo: #2C2C30; --pestanas-icono: #B6B1C0; --pestana-activa: #FFFFFF;
+    --vidrio-base: #202022; --vidrio-alfa: 88%; --texto-vidrio: #F6F6F6;
     --vidrio-borde: rgb(255 255 255 / .16); --vidrio-brillo: rgb(255 255 255 / .12); --pildora: rgb(255 255 255 / .12);
     --sombra: 0 8px 28px rgb(0 0 0 / .5);
   }
@@ -69,7 +74,7 @@ small { display: block; font-size: var(--footnote); color: var(--suave); }
 a { color: var(--enlace); }
 button, input, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
 button, a, summary, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-:focus-visible { outline: 3px solid var(--enlace); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
 h1:focus-visible { outline: none; }
 [hidden] { display: none !important; }
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -83,10 +88,10 @@ h1:focus-visible { outline: none; }
 .ico { flex: none; width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.25em; }
 .ico .relleno { fill: currentColor; stroke: none; }
 .con-icono { display: flex; align-items: center; gap: .45rem; }
-.verde, .e-lista .ico, .e-hay .ico, .ico.e-hay { color: var(--acento); }
-.e-falta_uno .ico, .e-poco .ico, .ico.e-poco { color: var(--naranja); }
+.verde, .e-lista .ico, .e-hay .ico, .ico.e-hay { color: var(--verde); }
+.e-falta_uno .ico, .e-poco .ico, .e-sin_revisar .ico { color: var(--sobre-color); }
+.ico.e-poco { color: var(--texto); }
 .e-faltan_varios .ico, .e-no_hay .ico, .ico.e-no_hay { color: var(--peligro); }
-.e-sin_revisar .ico { color: var(--suave); }
 .chevron { width: 1em; height: 1em; color: var(--suave); stroke-width: 2.5; }
 
 /* 3. Componentes */
@@ -99,15 +104,15 @@ h1:focus-visible { outline: none; }
 .volver .ico { width: 1.25rem; height: 1.25rem; color: var(--acento); stroke-width: 2.5; }
 
 /* Listas agrupadas (inset grouped) */
-.tarjeta { display: block; position: relative; margin: .75rem 0 1rem; padding: .9rem 1rem; border-radius: 1.375rem; background: var(--tarjeta); }
+.tarjeta { display: block; position: relative; margin: .75rem 0 1rem; padding: .9rem 1rem; border-radius: 1.5rem; background: var(--tarjeta); }
+@media (prefers-color-scheme: dark) { .tarjeta { box-shadow: inset 0 0 0 1px var(--borde); } }
 .tarjeta > h2 + * { margin-top: .4rem; }
 .tarjeta:has(> h2:first-child + .lista) { margin-top: calc(2.25rem + .25em); padding-block: .15rem; }
 .tarjeta > h2:first-child:has(+ .lista) {
   position: absolute; bottom: 100%; left: 1rem; right: 1rem; padding-bottom: .4rem;
   color: var(--suave); font-size: var(--footnote); font-weight: 400; text-transform: uppercase; letter-spacing: .02em;
 }
-.destacada { box-shadow: inset 0 0 0 2px var(--acento); }
-.hecha { background: var(--tinte); }
+.hecha { background: var(--tarjeta); }
 .enlace { display: flex; align-items: center; gap: .75rem; min-height: 44px; color: inherit; text-decoration: none; font-weight: 600; }
 .enlace > .ico:first-child { width: 1.6rem; height: 1.6rem; color: var(--acento); }
 .cuerpo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; min-height: 44px; color: inherit; text-decoration: none; }
@@ -120,20 +125,21 @@ h1:focus-visible { outline: none; }
 .etiqueta { display: inline-flex; align-items: center; gap: .3rem; flex: none; padding: .25rem .6rem .25rem .45rem; border-radius: 999px; font-size: var(--footnote); font-weight: 600; white-space: nowrap; background: var(--relleno); }
 .etiqueta .ico { width: 1.15em; height: 1.15em; stroke-width: 2.2; }
 .e-lista, .e-hay { background: var(--ok); }
-.e-falta_uno, .e-poco { background: var(--medio); }
+.e-falta_uno, .e-poco { background: var(--medio); color: var(--sobre-color); }
+.e-sin_revisar { background: var(--dreamland); color: var(--sobre-color); }
 .e-faltan_varios, .e-no_hay { background: var(--falta); }
-.nota { display: flex; align-items: flex-start; gap: .55rem; margin: .6rem 0; padding: .7rem .85rem; border-radius: 1rem; background: var(--tinte); font-size: var(--subhead); }
-.nota > .ico { color: var(--acento); margin-top: .05em; }
+.nota { display: flex; align-items: flex-start; gap: .55rem; margin: .6rem 0; padding: .7rem .85rem; border-radius: 1rem; background: var(--tinte); color: var(--sobre-color); font-size: var(--subhead); }
+.nota > .ico { color: var(--sobre-color); margin-top: .05em; }
 
 /* Botones tipo cápsula */
 .boton {
   display: flex; align-items: center; justify-content: center; gap: .35rem; width: 100%; min-height: 48px; margin: .6rem 0 0; padding: .5rem 1rem;
-  border: 0; border-radius: 999px; background: var(--tinte); color: var(--acento);
+  border: 0; border-radius: 999px; background: var(--tinte); color: var(--sobre-color);
   font-size: var(--b); font-weight: 600; text-align: center; text-decoration: none; cursor: pointer;
   transition: transform .15s ease, filter .15s ease;
 }
 .boton:active { transform: scale(.97); filter: brightness(.94); }
-.principal { background: var(--acento); color: var(--sobre-acento); }
+.principal { background: var(--principal-fondo, var(--crunch)); color: var(--principal-texto, var(--sobre-color)); }
 .peligro { background: var(--falta); color: var(--peligro); }
 .boton[aria-disabled="true"] { filter: saturate(.6); }
 .fila { display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -142,14 +148,15 @@ h1:focus-visible { outline: none; }
 .tres .boton { padding: .4rem .3rem; background: var(--relleno); color: var(--texto); font-size: var(--subhead); font-weight: 500; }
 .tres .boton[aria-pressed="true"] { font-weight: 700; box-shadow: inset 0 0 0 2px currentColor; }
 .tres .boton[aria-pressed="true"]:has(.e-hay) { background: var(--ok); }
-.tres .boton[aria-pressed="true"]:has(.e-poco) { background: var(--medio); }
+.tres .boton[aria-pressed="true"]:has(.e-poco) { background: var(--medio); color: var(--sobre-color); }
+.tres .boton[aria-pressed="true"]:has(.e-poco) .ico { color: var(--sobre-color); }
 .tres .boton[aria-pressed="true"]:has(.e-no_hay) { background: var(--falta); }
 .revisar .boton { min-height: 64px; }
 progress { width: 100%; height: .35rem; accent-color: var(--acento); }
 
 /* Campos */
 input[type="search"], input[type="time"], input[type="date"], textarea, dialog input, .campos input, .registro input {
-  min-height: 44px; padding: .55rem .8rem; border: 0; border-radius: .75rem; background: var(--relleno); color: var(--texto);
+  min-height: 44px; padding: .55rem .8rem; border: 1px solid var(--contorno); border-radius: .75rem; background: var(--relleno); color: var(--texto);
 }
 input[type="search"] { width: 100%; margin-top: .75rem; -webkit-appearance: none; appearance: none; }
 input::placeholder, textarea::placeholder { color: var(--suave); opacity: 1; }
@@ -166,13 +173,12 @@ details[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
 /* Chips de días */
 .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
 .chips a { display: flex; align-items: center; min-height: 44px; padding: 0 1rem; border-radius: 999px; background: var(--tarjeta); color: var(--texto); font-size: var(--subhead); font-weight: 500; text-decoration: none; }
-.chips a[aria-current] { background: var(--acento); color: var(--sobre-acento); font-weight: 600; }
+.chips a[aria-current] { background: var(--silver); color: var(--sobre-color); font-weight: 600; }
 
 /* Segmented control: la píldora elegida se desliza con View Transitions */
 .segmento { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: .15rem; margin: .5rem 0 .75rem; padding: .15rem; border-radius: 999px; background: var(--segmento); }
 .segmento > a, .segmento > .boton { display: flex; align-items: center; justify-content: center; min-height: 44px; margin: 0; padding: .3rem .75rem; border: 0; border-radius: 999px; background: transparent; color: var(--texto); font-size: var(--subhead); font-weight: 500; text-decoration: none; }
-.segmento > [aria-current], .segmento > [aria-pressed="true"] { background: var(--tarjeta); font-weight: 600; box-shadow: 0 2px 8px rgb(0 0 0 / .12), 0 0 0 .5px rgb(0 0 0 / .04); }
-@media (prefers-color-scheme: dark) { .segmento > [aria-current], .segmento > [aria-pressed="true"] { background: #48484A; } }
+.segmento > [aria-current], .segmento > [aria-pressed="true"] { background: var(--silver); color: var(--sobre-color); font-weight: 600; box-shadow: 0 2px 8px rgb(0 0 0 / .1); }
 nav.segmento > [aria-current] { view-transition-name: segmento-alacena; }
 div.segmento > [aria-pressed="true"] { view-transition-name: segmento-dias; }
 
@@ -191,7 +197,7 @@ div.segmento > [aria-pressed="true"] { view-transition-name: segmento-dias; }
 label.compra { display: flex; align-items: flex-start; gap: .75rem; min-height: 44px; cursor: pointer; }
 label.compra > span { flex: 1; min-width: 0; }
 label.compra input {
-  flex: none; width: 1.55rem; height: 1.55rem; margin: .05rem 0 0; border: 2px solid var(--suave); border-radius: 50%;
+  flex: none; width: 1.55rem; height: 1.55rem; margin: .05rem 0 0; border: 2px solid var(--contorno); border-radius: 50%;
   -webkit-appearance: none; appearance: none; background: transparent center / 70% no-repeat; cursor: pointer; transition: background-color .15s ease;
 }
 label.compra input:checked {
@@ -221,12 +227,12 @@ th:first-child { width: 2.6rem; }
 th:nth-child(2) { width: 28%; }
 th:last-child { width: 3.1rem; }
 td { padding: 0 .15rem; }
-tr.hecha > * { background: var(--ok); }
+tr.hecha > * { background: var(--silver); color: var(--sobre-color); }
 tr.hecha > :first-child { border-radius: .75rem 0 0 .75rem; }
 tr.hecha > :last-child { border-radius: 0 .75rem .75rem 0; }
 .previa { color: var(--suave); font-size: var(--subhead); }
-td input { width: 100%; min-height: 44px; padding: .3rem .1rem; border: 0; border-radius: .65rem; background: var(--relleno); text-align: center; font-variant-numeric: tabular-nums; }
-tr.hecha td input { background: var(--tarjeta); }
+td input { width: 100%; min-height: 44px; padding: .3rem .1rem; border: 1px solid var(--contorno); border-radius: .65rem; background: var(--relleno); color: var(--texto); text-align: center; font-variant-numeric: tabular-nums; }
+tr.hecha td input { background: #FFFFFF; }
 [aria-invalid] { box-shadow: inset 0 0 0 2px var(--peligro) !important; }
 .marca { margin: 0; min-height: 44px; padding: 0; border-radius: .75rem; background: var(--relleno); color: var(--suave); }
 .marca .ico { width: 1.3rem; height: 1.3rem; stroke-width: 2.6; }
@@ -250,8 +256,8 @@ textarea { width: 100%; margin-top: .5rem; }
 .grafico { width: 100%; height: auto; display: block; margin: .5rem 0; }
 .grafico .guia { stroke: var(--borde); stroke-width: 1; }
 .grafico .eje { fill: var(--suave); font-size: 11px; }
-.grafico .banda, .muestra.banda { fill: var(--acento); fill-opacity: .14; background: color-mix(in srgb, var(--acento) 14%, transparent); }
-.grafico .p-dia, .muestra.p-dia { fill: var(--suave); fill-opacity: .45; background: color-mix(in srgb, var(--suave) 45%, transparent); }
+.grafico .banda, .muestra.banda { fill: var(--silver); fill-opacity: .8; background: var(--silver); }
+.grafico .p-dia, .muestra.p-dia { fill: var(--dreamland); background: var(--dreamland); }
 .grafico .promedio { fill: none; stroke: var(--acento); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
 .grafico .p-semana, .muestra.p-semana { fill: var(--acento); stroke: var(--tarjeta); stroke-width: 1.5; background: var(--acento); }
 .grafico .p-semana.p-pocos, .muestra.p-pocos { fill: var(--tarjeta); stroke: var(--acento); stroke-width: 2; background: transparent; border: 2px solid var(--acento); }
@@ -283,14 +289,28 @@ input[role="switch"] {
 }
 input[role="switch"]::after { content: ""; position: absolute; top: .15rem; left: .15rem; width: 1.65rem; height: 1.65rem; border-radius: 50%; background: #FFF; box-shadow: 0 2px 6px rgb(0 0 0 / .2); transition: transform .25s var(--resorte); }
 input[role="switch"]:checked { background: var(--acento); }
+input[role="switch"] { background: var(--dreamland); }
 input[role="switch"]:checked::after { transform: translateX(1.25rem); }
 
-/* 4. Vidrio: solo barras, sheets y elementos flotantes */
-.vidrio, #pestanas, #barra::before, .cabecera, .toast, #descanso, dialog.sheet, #barra .volver, #barra .icono {
+/* 3b. Superficies de color: adentro todo pasa a Lead. Silver, Crunch y Dreamland son claros también en modo oscuro. */
+.tarjeta.ahora, .destacada, tr.hecha, #descanso.terminado, .nota, .chips a[aria-current], .segmento > [aria-current], .segmento > [aria-pressed="true"],
+.e-falta_uno, .e-poco, .e-sin_revisar, .tres .boton[aria-pressed="true"]:has(.e-poco) {
+  --texto: var(--sobre-color); --suave: var(--sobre-color-2); --acento: var(--sobre-color); --enlace: var(--sobre-color); --foco: var(--sobre-color);
+  --sobre-acento: #FFFFFF; --contorno: var(--sobre-color-2); --verde: #1F7A34; --peligro: #D70015; --borde: rgb(32 32 34 / .18);
+  color: var(--sobre-color);
+}
+.tarjeta.ahora { background: var(--crunch); color: var(--sobre-color); border-radius: 1.75rem; box-shadow: none; --principal-fondo: #202022; --principal-texto: #FFFFFF; --tinte: rgb(255 255 255 / .55); }
+.destacada { background: var(--silver); color: var(--sobre-color); border-radius: 1.75rem; box-shadow: none; --tinte: rgb(255 255 255 / .6); }
+.tarjeta.ahora .etiqueta, .destacada .etiqueta, .tarjeta.ahora .nota, .destacada .nota { background: rgb(255 255 255 / .6); color: var(--sobre-color); }
+#descanso.terminado { --principal-fondo: #202022; --principal-texto: #FFFFFF; --tinte: rgb(255 255 255 / .55); }
+.tarjeta.ahora input, .destacada input { background: #FFFFFF; }
+
+/* 4. Vidrio: solo barras, sheets y elementos flotantes (la barra de pestañas es sólida) */
+.vidrio, #barra::before, .cabecera, .toast, #descanso, dialog.sheet, #barra .volver, #barra .icono {
   background: var(--vidrio);
   -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
 }
-#pestanas, .toast, #descanso, dialog.sheet, #barra .volver, #barra .icono {
+nav#pestanas, .toast, #descanso, dialog.sheet, #barra .volver, #barra .icono {
   border: .5px solid var(--vidrio-borde);
   box-shadow: inset 0 1px 0 var(--vidrio-brillo), var(--sombra);
 }
@@ -318,20 +338,25 @@ input[role="switch"]:checked::after { transform: translateX(1.25rem); }
 .sin-barra #barra { display: none; }
 .cabecera { border-bottom: .5px solid var(--vidrio-borde); }
 
-/* Barra de pestañas flotante tipo cápsula */
+/* Barra de pestañas: cápsula sólida en Lead. La activa se expande a una cápsula blanca con ícono y nombre. */
 #pestanas {
   position: fixed; z-index: 20; left: 50%; bottom: var(--pestanas-abajo); transform: translateX(-50%);
-  display: flex; gap: .15rem; width: min(calc(100% - 2rem - env(safe-area-inset-left) - env(safe-area-inset-right)), 26rem);
-  padding: .25rem; border-radius: 999px;
+  display: flex; justify-content: space-between; gap: .25rem; width: min(calc(100% - 2rem - env(safe-area-inset-left) - env(safe-area-inset-right)), 22rem);
+  padding: .3rem; border-radius: 999px; background: var(--pestanas-fondo); box-shadow: var(--sombra);
 }
+@media (prefers-color-scheme: dark) { #pestanas { border: 1px solid var(--borde); } }
 #pestanas a {
-  flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1rem;
-  min-height: var(--pestanas-alto); border-radius: 999px; color: var(--texto-vidrio);
-  font-size: min(calc(var(--b) * .62), 3.2vw); font-weight: 500; text-decoration: none; transition: background-color .2s ease;
+  flex: 0 0 auto; min-width: 48px; min-height: 3rem; padding: 0 12px; display: flex; align-items: center; justify-content: center; gap: 0;
+  border-radius: 999px; color: var(--pestanas-icono); text-decoration: none;
+  transition: flex-grow .4s var(--resorte), background-color .25s ease, gap .3s ease;
 }
-#pestanas a .ico { width: min(1.6rem, 7vw); height: min(1.6rem, 7vw); }
-#pestanas a[aria-current] { background: var(--pildora); color: var(--texto); font-weight: 700; }
-#pestanas a[aria-current] .ico { color: var(--acento); stroke-width: 2.3; }
+#pestanas a .ico { flex: none; width: 24px; height: 24px; } /* como en iOS, los íconos de las pestañas no crecen con el texto */
+#pestanas a[aria-current] { flex-grow: 1; gap: .45rem; padding: 0 1rem; background: var(--pestana-activa); color: var(--sobre-color); }
+#pestanas a[aria-current] .ico { stroke-width: 2.3; }
+.nombre-pestana { display: block; max-width: 0; overflow: hidden; opacity: 0; white-space: nowrap; font-size: var(--subhead); font-weight: 600; transition: max-width .4s var(--resorte), opacity .25s ease; }
+#pestanas a[aria-current] .nombre-pestana { max-width: 9em; opacity: 1; }
+#pestanas.solo-iconos a[aria-current] { gap: 0; }
+#pestanas.solo-iconos a[aria-current] .nombre-pestana { max-width: 0; opacity: 0; }
 
 /* Avisos y descanso, flotando sobre las pestañas */
 #flotante { position: fixed; z-index: 19; inset: auto 0 calc(var(--pestanas-abajo) + var(--pestanas-alto) + 1.1rem); display: grid; gap: .5rem; padding: 0 1rem; pointer-events: none; }
@@ -341,9 +366,7 @@ input[role="switch"]:checked::after { transform: translateX(1.25rem); }
 #descanso { width: 100%; max-width: 32rem; margin: 0 auto; padding: .55rem .6rem .55rem 1rem; border-radius: 1.6rem; pointer-events: auto; }
 #descanso.corriendo { display: flex; align-items: center; gap: .4rem; }
 #descanso.corriendo .boton { margin: 0; min-height: 44px; padding: .3rem .4rem; font-size: var(--subhead); background: var(--pildora); color: var(--texto); }
-#descanso.terminado { padding: 1.25rem 1rem; background: var(--acento); color: var(--sobre-acento); text-align: center; -webkit-backdrop-filter: none; backdrop-filter: none; }
-#descanso.terminado .boton { background: rgb(255 255 255 / .2); color: inherit; }
-#descanso.terminado .principal { background: var(--sobre-acento); color: var(--acento); }
+#descanso.terminado { padding: 1.25rem 1rem; background: var(--crunch); color: var(--sobre-color); text-align: center; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .con-descanso main { padding-bottom: calc(var(--pestanas-abajo) + var(--pestanas-alto) + 11rem); }
 
 /* Hojas modales (sheets) que suben desde abajo */
@@ -390,18 +413,19 @@ dialog.sheet input { width: 100%; margin-top: .75rem; background: var(--tarjeta)
 /* 6. Preferencias de accesibilidad */
 @media (prefers-reduced-transparency: reduce) {
   :root { --vidrio-alfa: 100%; }
-  .vidrio, #pestanas, #barra::before, .cabecera, .toast, #descanso, dialog.sheet, #barra .volver, #barra .icono { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .vidrio, #barra::before, .cabecera, .toast, #descanso, dialog.sheet, #barra .volver, #barra .icono { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 @media (prefers-contrast: more) {
-  :root { --vidrio-alfa: 100%; --borde: #8E8E93; --vidrio-borde: #000000; --suave: #48484A; --texto-vidrio: #000000; }
-  .vidrio, #pestanas, #barra::before, .cabecera, .toast, #descanso, dialog.sheet, #barra .volver, #barra .icono { -webkit-backdrop-filter: none; backdrop-filter: none; }
-  #pestanas, .toast, #descanso, dialog.sheet, #barra .volver, #barra .icono { border-width: 1.5px; }
+  :root { --vidrio-alfa: 100%; --borde: #736A6A; --vidrio-borde: #202022; --suave: #4A4450; --texto-vidrio: #202022; }
+  .vidrio, #barra::before, .cabecera, .toast, #descanso, dialog.sheet, #barra .volver, #barra .icono { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  #pestanas, .toast, #descanso, dialog.sheet, #barra .volver, #barra .icono { border: 1.5px solid var(--vidrio-borde); }
+  #pestanas a:not([aria-current]) { color: #FFFFFF; }
   .tarjeta { box-shadow: inset 0 0 0 1px var(--borde); }
   .boton:not(.principal) { box-shadow: inset 0 0 0 1.5px currentColor; }
   .lista > li + li::before { border-top-width: 1px; }
 }
 @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
-  :root { --borde: #8E8E93; --vidrio-borde: #FFFFFF; --suave: #C7C7CC; --texto-vidrio: #FFFFFF; }
+  :root { --borde: #B6B1C0; --vidrio-borde: #F6F6F6; --suave: #E0DBF3; --texto-vidrio: #FFFFFF; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
