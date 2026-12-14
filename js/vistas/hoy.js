@@ -1,10 +1,12 @@
-import { comidaDe, estado, fuerzaDeHoy } from '../estado.js';
+import { comidaDe, estado, fuerzaDeHoy, posponerMedidas } from '../estado.js';
 import { diaDe, fechaCorta, fechaISO } from '../logic/fechas.js';
 import { evaluarTiempo } from '../logic/disponibilidad.js';
 import { extraDeFuerza } from '../logic/plan.js';
 import { tocaRespaldar } from '../logic/respaldo.js';
+import { resumenSemanal, tocaMedir } from '../logic/progreso.js';
 import { boton, detalleEstado, etiquetaOpcion, h, titulo } from '../ui.js';
 import { tarjetaEnCurso } from './gym.js';
+import { formulario, textoSemana } from './progreso.js';
 import { botonComi, botonDeshacer, filaOpcion, NOMBRE_DIA, nota, notaCarneRoja } from './comun.js';
 
 const abiertos = new Set();
@@ -68,6 +70,42 @@ function tarjetaGym(dia, fecha) {
   return h('a', { class: 'tarjeta enlace', href: '#/gym' }, h('span', { 'aria-hidden': 'true' }, icono), h('span', {}, texto));
 }
 
+function tarjetaPeso(fecha, redibujar) {
+  const hoy = estado.pesos.find((p) => p.fecha === fecha);
+  return h('section', { class: 'tarjeta', 'aria-labelledby': 'peso-hoy' },
+    h('h2', { id: 'peso-hoy' }, 'Peso en ayunas'),
+    hoy && h('p', {}, h('span', { 'aria-hidden': 'true' }, '✔️ '), `Hoy anotó ${hoy.kg} kg.`),
+    formulario('pesos', redibujar),
+    h('a', { class: 'boton', href: '#/progreso' }, 'Ver progreso'));
+}
+
+function tarjetaMedidas(fecha, redibujar) {
+  const { medidas, ajustes } = estado;
+  if (!tocaMedir(medidas, ajustes, fecha)) return null;
+  return h('section', { class: 'tarjeta destacada', 'aria-labelledby': 'medidas-hoy' },
+    h('h2', { id: 'medidas-hoy' }, 'Ya puede anotar cintura y cadera'),
+    h('p', {}, medidas.length ? 'Pasaron 14 días desde su última medición.' : 'Anote sus primeras medidas para ver cómo cambian.'),
+    h('div', { class: 'fila' },
+      h('a', { class: 'boton principal', href: '#/progreso/medidas' }, 'Anotar medidas'),
+      boton('Más tarde', async () => { await posponerMedidas(fecha); redibujar(); }, { foco: 'medidas-despues' })));
+}
+
+const de = (hechos, total) => (total ? `${hechos} de ${total}` : String(hechos));
+
+function tarjetaResumen(fecha) {
+  const r = resumenSemanal(estado.plan, estado, fecha);
+  const fila = (icono, texto, valor) => h('li', {}, h('span', { 'aria-hidden': 'true' }, icono), h('span', {}, texto), h('strong', {}, valor));
+  return h('section', { class: 'tarjeta', 'aria-labelledby': 'resumen-semana' },
+    h('h2', { id: 'resumen-semana' }, 'Esta semana'),
+    h('p', { class: 'suave' }, `Del lunes ${fechaCorta(new Date(`${r.inicio}T12:00`))} al domingo ${fechaCorta(new Date(`${r.fin}T12:00`))}`),
+    h('ul', { class: 'resumen' },
+      fila('🍽️', 'Comidas registradas', de(r.comidas.hechas, r.comidas.total)),
+      fila('🏋️', 'Entrenos de fuerza', de(r.fuerza.hechos, r.fuerza.total)),
+      fila('🚶', 'Cardio', de(r.cardio.hechos, r.cardio.total)),
+      fila('🥩', 'Carne roja', r.carneRoja.max == null ? String(r.carneRoja.hechas) : `${r.carneRoja.hechas} de ${r.carneRoja.max} como máximo`),
+      r.peso && fila('⚖️', 'Peso promedio', textoSemana(r.peso))));
+}
+
 export function vistaHoy({ redibujar }) {
   const { plan, alacena, ajustes } = estado;
   const ahora = new Date();
@@ -81,6 +119,9 @@ export function vistaHoy({ redibujar }) {
       h('span', { 'aria-hidden': 'true' }, '🧺'), h('span', {}, 'Empiece por revisar su alacena para saber qué puede preparar.')),
     tocaRespaldar(ajustes, ahora) && h('a', { class: 'tarjeta enlace', href: '#/ajustes' },
       h('span', { 'aria-hidden': 'true' }, '💾'), h('span', {}, 'Es buen momento para hacer un respaldo de sus datos.')),
+    tarjetaMedidas(fechaISO(ahora), redibujar),
+    tarjetaPeso(fechaISO(ahora), redibujar),
     plan.tiempos.map((t) => tarjetaTiempo(t, dia, fechaISO(ahora), redibujar)),
+    tarjetaResumen(fechaISO(ahora)),
   ];
 }
