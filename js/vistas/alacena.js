@@ -80,7 +80,9 @@ export function vistaAlacena({ redibujar }) {
   return [
     cabeceraAlacena('inventario'),
     h('a', { class: 'boton principal', href: '#/revisar', onclick: () => { paso = 0; } }, 'Revisar alacena'),
-    pendientes > 0 && h('p', { class: 'suave' }, `${pendientes} sin revisar`),
+    pendientes === todos.length
+      ? h('p', {}, 'Empiece aquí: «Revisar alacena» le pregunta uno por uno qué tiene en casa. Toma unos minutos.')
+      : pendientes > 0 && h('p', { class: 'suave' }, `${pendientes} sin revisar`),
     buscador, lista,
   ];
 }

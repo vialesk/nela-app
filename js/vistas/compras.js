@@ -76,6 +76,8 @@ export function vistaCompras({ redibujar }) {
       `Desde ${plan.tiempos.find((t) => t.id === primero.tiempo).nombre.toLowerCase()} del ${NOMBRE_DIA[primero.dia].toLowerCase()} ${fechaCorta(desdeISO(primero.fecha))} `
       + `hasta el ${NOMBRE_DIA[ultimo.dia].toLowerCase()} ${fechaCorta(desdeISO(ultimo.fecha))}. Usa la opción 1 de cada tiempo.`),
     nota('Todos los números son aproximados.', '≈'),
+    alacena.size === 0 && h('section', { class: 'tarjeta destacada' }, h('p', {}, 'Primero revise su alacena: sin eso, la lista incluye todo lo que pide el plan.'),
+      h('a', { class: 'boton principal', href: '#/revisar' }, 'Revisar alacena')),
     renglones.length === 0 && h('section', { class: 'tarjeta' }, h('p', {}, 'Con lo que tiene en casa le alcanza para estos días.')),
     [...grupos].map(([seccion, lista]) => h('section', { class: 'tarjeta' }, h('h2', {}, seccion), h('ul', { class: 'lista' }, lista.map(casilla)))),
     alcanzan > 0 && h('p', { class: 'suave' }, `${alcanzan} ${alcanzan === 1 ? 'ingrediente le alcanza' : 'ingredientes le alcanzan'} con las unidades que anotó.`),

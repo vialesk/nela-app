@@ -22,7 +22,7 @@ export function vistaHistorial({ parametro, ir }) {
   const { entrenos } = estado;
   if (!parametro) {
     return [volver('#/gym', 'Gym'), titulo('Historial'),
-      h('section', { class: 'tarjeta' }, entrenos.length ? listaEntrenos(entrenos) : h('p', {}, 'Todavía no hay entrenos guardados.'))];
+      h('section', { class: 'tarjeta' }, entrenos.length ? listaEntrenos(entrenos) : [h('p', {}, 'Todavía no hay entrenos guardados.'), h('a', { class: 'boton', href: '#/gym' }, 'Ir a Gym para empezar el primero')])];
   }
   const entreno = entrenos.find((e) => e.inicio === parametro);
   if (!entreno) return [volver('#/historial', 'Historial'), titulo('Entreno no encontrado')];

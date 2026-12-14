@@ -52,7 +52,7 @@ export function vistaGym({ ir }) {
           h('span', { 'aria-hidden': 'true' }, '›')));
       }))),
     h('section', { class: 'tarjeta' }, h('h2', {}, 'Historial'),
-      entrenos.length ? listaEntrenos(entrenos.slice(-RECIENTES)) : h('p', { class: 'suave' }, 'Aquí van a aparecer sus entrenos.'),
+      entrenos.length ? listaEntrenos(entrenos.slice(-RECIENTES)) : h('p', { class: 'suave' }, 'Todavía no hay entrenos. Toque «Empezar» en la sesión de arriba para registrar el primero.'),
       entrenos.length > RECIENTES && h('a', { class: 'boton', href: '#/historial' }, `Ver los ${entrenos.length} entrenos`)),
     rutina.progresion && h('section', { class: 'tarjeta' }, h('h2', {}, 'Cómo progresar'),
       h('p', {}, rutina.progresion.regla),
