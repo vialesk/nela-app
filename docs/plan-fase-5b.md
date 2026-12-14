@@ -1,6 +1,6 @@
 # Plan de la Fase 5b: paleta nueva
 
-**Estado: pendiente de aprobación.** Rama: `fase-5b-paleta`, creada desde `fase-5-estilo-ios` porque la Fase 5 todavía no está en `main`.
+Aprobado el 14/12/2026, con los ajustes ya incorporados. Rama: `fase-5b-paleta`, creada desde `fase-5-estilo-ios` porque la Fase 5 todavía no está en `main`.
 
 Solo cambia la presentación, igual que en la Fase 5. No se tocan la lógica, los datos ni `data/plan.json`, y la prueba «solo presentación» se extiende a esta rama.
 
@@ -60,11 +60,13 @@ Solo cambia la presentación, igual que en la Fase 5. No se tocan la lógica, lo
 - **Chrome:** las pruebas de las Fases 1 a 5, que incluyen 44 px, texto al 200 %, sheets, transiciones y preferencias de accesibilidad.
 - **Capturas** en `docs/capturas-fase-5b/`, con las mismas 7 vistas en claro y oscuro a 390 px.
 
-## Decisiones pendientes
+## Decisiones tomadas
 
-1. **Dreamland en bordes de controles:** sobre blanco da 2.1:1, debajo del 3:1 que pide AA para el borde de un control. Recomiendo usarlo en separadores, bordes decorativos y fondos de controles inactivos (con texto Lead), y Warm Haze para el contorno de las casillas y campos. ¿De acuerdo?
-2. **Oscuro, tarjetas y pestañas:**
-   - **Tarjetas:** #2C2C30 sobre #202022 da 1.2:1, así que casi no se distinguen. Recomiendo agregarles un borde fino Dreamland al 25 %.
-   - **Pestañas:** la cápsula Lead sobre fondo Lead sería invisible. Recomiendo #2C2C30 con el mismo borde fino; los íconos Dreamland dan 6.7:1 encima.
-3. **Nombres de las pestañas:** con un círculo de ícono para la activa no caben los nombres visibles. Recomiendo pestañas **solo con ícono**, con el nombre para lectores de pantalla. La alternativa es dejar los nombres pequeños en Dreamland debajo de cada ícono y que el círculo cubra solo el ícono.
-4. **Tarjeta principal de Hoy:** ¿la del tiempo de comida actual sin registrar (recomendado) u otra?
+1. **Dreamland:** solo en separadores, bordes decorativos y fondos de controles inactivos. El contorno de casillas y campos va en Warm Haze.
+2. **Modo oscuro:** las tarjetas llevan un borde Dreamland al 25 %; la cápsula de pestañas va en #2C2C30 con el mismo borde.
+3. **Pestañas:**
+   - la activa se expande a una cápsula blanca con ícono y nombre en Lead; las inactivas muestran solo el ícono en Dreamland;
+   - todas tienen nombre para lectores de pantalla;
+   - el cambio anima el ancho de la cápsula, salvo con movimiento reducido;
+   - con texto grande, si el nombre no cabe, se muestra solo el ícono.
+4. **Tarjeta en Crunch:** la del tiempo de comida actual, si no está registrado.
