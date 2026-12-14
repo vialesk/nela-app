@@ -2,6 +2,7 @@ import { estado, filaAlacena, fijarPorciones, marcarIngrediente } from '../estad
 import { cantidad } from './unidades.js';
 import { ingredientesDeAlacena, usosPorIngrediente } from '../logic/plan.js';
 import { boton, ESTADOS_INGREDIENTE, etiquetaIngrediente, h, titulo, volver } from '../ui.js';
+import { icono } from '../iconos.js';
 
 const OPCIONES = ['hay', 'poco', 'no_hay'];
 const normalizar = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
@@ -11,7 +12,7 @@ let paso = 0;
 const estadoDe = (id) => estado.alacena.get(id) ?? 'sin_revisar';
 
 const botones = (ingrediente, alMarcar) => h('div', { class: 'tres', role: 'group', 'aria-label': ingrediente.nombre },
-  OPCIONES.map((valor) => boton(ESTADOS_INGREDIENTE[valor].join(' '), async () => {
+  OPCIONES.map((valor) => boton([icono(ESTADOS_INGREDIENTE[valor][0], `e-${valor}`), ESTADOS_INGREDIENTE[valor][1]], async () => {
     await marcarIngrediente(ingrediente.id, valor);
     alMarcar();
   }, { foco: `${ingrediente.id}-${valor}`, 'aria-pressed': String(estadoDe(ingrediente.id) === valor) })));
@@ -40,8 +41,8 @@ function unidades(i, redibujar) {
   return h('div', { class: 'unidades' },
     h('span', {}, h('small', {}, 'En casa'), contando ? cantidad(porciones / ppu, i) : h('span', { class: 'suave' }, 'Sin anotar')),
     h('div', { class: 'fila' },
-      contando && boton('−', cambiar(Math.max(0, porciones - ppu)), { foco: `${i.id}-menos`, 'aria-label': `Una unidad menos de ${i.nombre}` }),
-      boton('+', cambiar((porciones ?? 0) + ppu), { foco: `${i.id}-mas`, 'aria-label': `Una unidad más de ${i.nombre}` }),
+      contando && boton(icono('menos'), cambiar(Math.max(0, porciones - ppu)), { foco: `${i.id}-menos`, 'aria-label': `Una unidad menos de ${i.nombre}` }),
+      boton(icono('mas'), cambiar((porciones ?? 0) + ppu), { foco: `${i.id}-mas`, 'aria-label': `Una unidad más de ${i.nombre}` }),
       contando && boton('No contar', cambiar(null), { foco: `${i.id}-nocontar`, 'aria-label': `Dejar de contar unidades de ${i.nombre}` })));
 }
 
@@ -103,7 +104,7 @@ export function vistaRevisar({ redibujar }) {
     h('progress', { max: todos.length, value: paso, 'aria-label': 'Avance' }),
     h('section', { class: 'tarjeta revisar' },
       titulo(i.nombre),
-      h('p', { class: 'suave' }, `Ahora: ${ESTADOS_INGREDIENTE[estadoDe(i.id)].join(' ')}`),
+      h('p', { class: 'suave con-icono' }, 'Ahora:', icono(ESTADOS_INGREDIENTE[estadoDe(i.id)][0], `e-${estadoDe(i.id)}`), ESTADOS_INGREDIENTE[estadoDe(i.id)][1]),
       i.nota && h('p', { class: 'suave' }, i.nota),
       botones(i, () => mover(paso + 1))),
     h('div', { class: 'fila' },

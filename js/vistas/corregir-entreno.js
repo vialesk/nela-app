@@ -3,6 +3,7 @@ import { ordenarEntreno, problemaEntreno } from '../logic/entreno.js';
 import { leerNumero } from '../logic/objetivo.js';
 import { avisar, boton, confirmar, h, titulo, volver } from '../ui.js';
 import { fechaTexto } from './gym-comun.js';
+import { icono } from '../iconos.js';
 
 const COLUMNAS = {
   reps: [['kg', 'kg'], ['reps', 'Reps', true], ['rir', 'RIR', true]],
@@ -54,7 +55,7 @@ export function vistaCorregirEntreno({ parametro, redibujar, ir }) {
         h('thead', {}, h('tr', {}, ['Serie', ...COLUMNAS[e.tipo].map((c) => c[1]), 'Quitar'].map((t) => h('th', { scope: 'col' }, t)))),
         h('tbody', {}, e.filas.map((f, n) => h('tr', {}, h('th', { scope: 'row' }, String(n + 1)),
           COLUMNAS[e.tipo].map((c) => h('td', {}, entrada(f, c))),
-          h('td', {}, boton('✕', () => { e.filas.splice(n, 1); redibujar(); }, {
+          h('td', {}, boton(icono('cerrar'), () => { e.filas.splice(n, 1); redibujar(); }, {
             clase: 'marca', foco: `${i}-${n}-quitar`, 'aria-label': `Quitar serie ${n + 1} de ${e.nombre}`,
           })))))),
       (() => {

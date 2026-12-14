@@ -3,6 +3,7 @@ import { mover, repetido } from '../logic/entreno.js';
 import { leerNumero, objetivoValido } from '../logic/objetivo.js';
 import { avisar, boton, confirmar, h, pedirTexto, titulo, volver } from '../ui.js';
 import { nota } from './comun.js';
+import { icono } from '../iconos.js';
 
 let borrador = null; // cambios sin guardar: { id, original, ejercicios } con los valores como texto
 
@@ -49,8 +50,8 @@ export function vistaEditarRutina({ parametro, redibujar, ir }) {
     b.ejercicios.map((e, i) => h('section', { class: 'tarjeta' }, h('h2', {}, e.nombre),
       h('div', { class: 'campos' }, campo(e, 'series', 'Series', 'numeric'), campo(e, 'reps', 'Objetivo', 'text'), campo(e, 'descanso_s', 'Descanso (s)', 'numeric')),
       h('div', { class: 'fila' },
-        i > 0 && boton('↑', () => cambiar(mover(b.ejercicios, i, -1)), { foco: `${e.nombre}-subir`, 'aria-label': `Subir ${e.nombre}` }),
-        i < b.ejercicios.length - 1 && boton('↓', () => cambiar(mover(b.ejercicios, i, 1)), { foco: `${e.nombre}-bajar`, 'aria-label': `Bajar ${e.nombre}` }),
+        i > 0 && boton(icono('subir'), () => cambiar(mover(b.ejercicios, i, -1)), { foco: `${e.nombre}-subir`, 'aria-label': `Subir ${e.nombre}` }),
+        i < b.ejercicios.length - 1 && boton(icono('bajar'), () => cambiar(mover(b.ejercicios, i, 1)), { foco: `${e.nombre}-bajar`, 'aria-label': `Bajar ${e.nombre}` }),
         b.ejercicios.length > 1 && boton('Quitar', () => cambiar(b.ejercicios.toSpliced(i, 1)), { clase: 'peligro', 'aria-label': `Quitar ${e.nombre}` })))),
     boton('+ Agregar ejercicio', async () => {
       const nombre = await pedirTexto({

@@ -5,6 +5,7 @@ import { boton, h, titulo, volver } from '../ui.js';
 import { pedirBorrar } from './corregir-entreno.js';
 import { nota } from './comun.js';
 import { fechaTexto, numero, rutaEjercicio, tarjetaResumen, textoFila } from './gym-comun.js';
+import { icono } from '../iconos.js';
 
 /** Del más reciente al más antiguo. */
 export const listaEntrenos = (entrenos) => h('ul', { class: 'lista' }, entrenos.toReversed().map((e) => {
@@ -12,7 +13,7 @@ export const listaEntrenos = (entrenos) => h('ul', { class: 'lista' }, entrenos.
   return h('li', {}, h('a', { class: 'cuerpo', href: `#/historial/${e.inicio}` },
     h('span', {}, h('span', { class: 'nombre' }, e.nombre),
       h('small', {}, `${fechaTexto(e.fecha)} · ${formatoTiempo(segundos)} · ${series} ${series === 1 ? 'serie' : 'series'}`)),
-    h('span', { 'aria-hidden': 'true' }, '›')));
+    icono('adelante', 'chevron')));
 }));
 
 const listaFilas = (ejercicio) => h('ul', { class: 'series' }, ejercicio.filas.map((f) => h('li', {},
@@ -31,7 +32,7 @@ export function vistaHistorial({ parametro, ir }) {
     h('p', { class: 'fecha' }, fechaTexto(entreno.fecha)),
     tarjetaResumen(resumir(entreno, entrenos)),
     entreno.ejercicios.map((e) => h('section', { class: 'tarjeta' },
-      h('a', { class: 'cuerpo', href: rutaEjercicio(e.nombre) }, h('h2', {}, e.nombre), h('span', { 'aria-hidden': 'true' }, '›')),
+      h('a', { class: 'cuerpo', href: rutaEjercicio(e.nombre) }, h('h2', {}, e.nombre), icono('adelante', 'chevron')),
       listaFilas(e), e.nota && nota(e.nota, '📝'))),
     h('a', { class: 'boton', href: `#/corregir/${entreno.inicio}` }, 'Corregir entreno'),
     boton('Borrar entreno', () => pedirBorrar(entreno, ir), { clase: 'peligro' }),

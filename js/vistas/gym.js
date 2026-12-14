@@ -10,6 +10,7 @@ import { boton, h, titulo, volver } from '../ui.js';
 import { NOMBRE_DIA, nota } from './comun.js';
 import { fechaTexto, rutaEjercicio, textoObjetivo } from './gym-comun.js';
 import { listaEntrenos } from './historial.js';
+import { icono } from '../iconos.js';
 
 const RECIENTES = 5;
 
@@ -30,7 +31,7 @@ function tarjetaSiguiente(ir) {
   const esHoy = id === calendario && !hechos.length;
   return h('section', { class: 'tarjeta destacada' },
     h('h2', {}, `${esHoy ? 'Hoy' : 'Siguiente'}: ${sesion(id).nombre}`),
-    hechos.length > 0 && h('p', {}, `✔️ Hoy ya entrenó: ${hechos.map((e) => e.nombre).join(', ')}`),
+    hechos.length > 0 && h('p', { class: 'con-icono' }, icono('ok', 'verde'), `Hoy ya entrenó: ${hechos.map((e) => e.nombre).join(', ')}`),
     !esHoy && h('p', { class: 'suave' }, calendario
       ? `En el calendario, hoy es ${plan.rutina.sesiones[calendario].nombre}.` : 'En el calendario, hoy es día de descanso.'),
     h('a', { class: 'boton', href: `#/sesion/${id}` }, 'Ver ejercicios'), botonEmpezar(id, ir));
@@ -49,7 +50,7 @@ export function vistaGym({ ir }) {
         return h('li', {}, h('a', { class: 'cuerpo', href: `#/sesion/${id}` },
           h('span', {}, h('span', { class: 'nombre' }, sesion(id).nombre),
             h('small', {}, [dias, ultima && `última: ${fechaTexto(ultima.fecha)}`, sesion(id).editada && 'editada'].filter(Boolean).join(' · '))),
-          h('span', { 'aria-hidden': 'true' }, '›')));
+          icono('adelante', 'chevron')));
       }))),
     h('section', { class: 'tarjeta' }, h('h2', {}, 'Historial'),
       entrenos.length ? listaEntrenos(entrenos.slice(-RECIENTES)) : h('p', { class: 'suave' }, 'Todavía no hay entrenos. Toque «Empezar» en la sesión de arriba para registrar el primero.'),
@@ -76,8 +77,8 @@ export function vistaSesion({ parametro, ir }) {
       h('ol', { class: 'lista' }, s.ejercicios.map((e) => {
         const consejo = sugerirPeso(e, ultimaVez(entrenos, e.nombre, interpretarObjetivo(e.reps).tipo)?.filas);
         return h('li', {}, h('a', { class: 'cuerpo', href: rutaEjercicio(e.nombre) },
-          h('span', {}, h('span', { class: 'nombre' }, e.nombre), h('small', {}, textoObjetivo(e)), consejo && h('small', {}, `📈 ${consejo}`)),
-          h('span', { 'aria-hidden': 'true' }, '›')));
+          h('span', {}, h('span', { class: 'nombre' }, e.nombre), h('small', {}, textoObjetivo(e)), consejo && h('small', { class: 'con-icono' }, icono('tendencia'), consejo)),
+          icono('adelante', 'chevron')));
       }))),
     h('a', { class: 'boton', href: `#/editar/${s.id}` }, 'Editar rutina'),
   ];

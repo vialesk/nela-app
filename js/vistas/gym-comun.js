@@ -2,6 +2,7 @@
 import { claveEjercicio, esAsistida } from '../logic/objetivo.js';
 import { formatoTiempo } from '../logic/temporizador.js';
 import { h } from '../ui.js';
+import { icono } from '../iconos.js';
 
 export const numero = (n) => String(Number(n.toFixed(2)));
 export const fechaTexto = (iso) => iso.split('-').reverse().join('/');
@@ -24,4 +25,4 @@ const textoRecord = ({ nombre, tipo, valor }) => (tipo === 'peso'
 export const tarjetaResumen = ({ segundos, series, volumen, records }) => h('section', { class: 'tarjeta' },
   h('dl', { class: 'datos' }, [['Duración', formatoTiempo(segundos)], ['Series', series], ['Volumen', `${Math.round(volumen).toLocaleString('es-CR')} kg`]]
     .map(([t, v]) => h('div', {}, h('dt', {}, t), h('dd', {}, String(v))))),
-  records.length > 0 && [h('h2', {}, '🏆 Récords'), h('ul', { class: 'lista' }, records.map((r) => h('li', {}, textoRecord(r))))]);
+  records.length > 0 && [h('h2', { class: 'con-icono' }, icono('trofeo'), 'Récords'), h('ul', { class: 'lista' }, records.map((r) => h('li', {}, textoRecord(r))))]);

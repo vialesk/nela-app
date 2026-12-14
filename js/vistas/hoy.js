@@ -8,6 +8,7 @@ import { boton, detalleEstado, etiquetaOpcion, h, titulo } from '../ui.js';
 import { tarjetaEnCurso } from './gym.js';
 import { formulario, textoSemana } from './progreso.js';
 import { botonComi, botonDeshacer, filaOpcion, NOMBRE_DIA, nota, notaCarneRoja } from './comun.js';
+import { icono } from '../iconos.js';
 
 const abiertos = new Set();
 let ocultarInstalar = false;
@@ -37,7 +38,7 @@ function tarjetaTiempo(tiempo, dia, fecha, redibujar) {
   const preEntreno = tiempo.id === 'merienda2' && plan.regla.get('pre_entreno')?.texto;
 
   const principal = comida
-    ? [h('p', { class: 'nombre' }, h('span', { 'aria-hidden': 'true' }, '✔️ '), `Registrada: ${comida.nombre}`),
+    ? [h('p', { class: 'nombre con-icono' }, icono('ok', 'verde'), `Registrada: ${comida.nombre}`),
       opcion && h('p', {}, opcion.texto)]
     : [h('a', { class: 'cuerpo', href: `#/opcion/${opcion.id}` },
       h('span', { class: 'nombre' }, opcion.nombre), etiquetaOpcion(recomendada.estado)),
@@ -65,16 +66,16 @@ function tarjetaGym(dia, fecha) {
   if (activo) return tarjetaEnCurso();
   const hechos = entrenos.filter((e) => e.fecha === fecha);
   const delDia = plan.rutina.sesiones[plan.rutina.semana[dia]];
-  const [icono, texto] = hechos.length ? ['✔️', `Hoy entrenó: ${hechos.map((e) => e.nombre).join(', ')}`]
+  const [emoji, texto] = hechos.length ? ['✔️', `Hoy entrenó: ${hechos.map((e) => e.nombre).join(', ')}`]
     : delDia ? ['🏋️', `Gym: ${delDia.nombre}`] : ['🌿', 'Hoy no hay gym. Día de descanso.'];
-  return h('a', { class: 'tarjeta enlace', href: '#/gym' }, h('span', { 'aria-hidden': 'true' }, icono), h('span', {}, texto));
+  return h('a', { class: 'tarjeta enlace', href: '#/gym' }, icono(emoji, hechos.length ? 'verde' : ''), h('span', {}, texto));
 }
 
 function tarjetaPeso(fecha, redibujar) {
   const hoy = estado.pesos.find((p) => p.fecha === fecha);
   return h('section', { class: 'tarjeta', 'aria-labelledby': 'peso-hoy' },
     h('h2', { id: 'peso-hoy' }, 'Peso en ayunas'),
-    hoy && h('p', {}, h('span', { 'aria-hidden': 'true' }, '✔️ '), `Hoy anotó ${hoy.kg} kg.`),
+    hoy && h('p', { class: 'con-icono' }, icono('ok', 'verde'), `Hoy anotó ${hoy.kg} kg.`),
     formulario('pesos', redibujar),
     h('a', { class: 'boton', href: '#/progreso' }, 'Ver progreso'));
 }
@@ -94,7 +95,7 @@ const de = (hechos, total) => (total ? `${hechos} de ${total}` : String(hechos))
 
 function tarjetaResumen(fecha) {
   const r = resumenSemanal(estado.plan, estado, fecha);
-  const fila = (icono, texto, valor) => h('li', {}, h('span', { 'aria-hidden': 'true' }, icono), h('span', {}, texto), h('strong', {}, valor));
+  const fila = (emoji, texto, valor) => h('li', {}, icono(emoji), h('span', {}, texto), h('strong', {}, valor));
   return h('section', { class: 'tarjeta', 'aria-labelledby': 'resumen-semana' },
     h('h2', { id: 'resumen-semana' }, 'Esta semana'),
     h('p', { class: 'suave' }, `Del lunes ${fechaCorta(new Date(`${r.inicio}T12:00`))} al domingo ${fechaCorta(new Date(`${r.fin}T12:00`))}`),
@@ -111,14 +112,14 @@ export function vistaHoy({ redibujar }) {
   const ahora = new Date();
   const dia = diaDe(ahora);
   return [
-    titulo('Hoy', h('a', { class: 'icono', href: '#/ajustes', 'aria-label': 'Ajustes' }, '⚙️')),
+    titulo('Hoy', h('a', { class: 'icono', href: '#/ajustes', 'aria-label': 'Ajustes' }, icono('ajustes'))),
     h('p', { class: 'fecha' }, `${NOMBRE_DIA[dia]} ${fechaCorta(ahora)}`),
     tarjetaInstalar(redibujar),
     tarjetaGym(dia, fechaISO(ahora)),
     alacena.size === 0 && h('a', { class: 'tarjeta enlace destacada', href: '#/revisar' },
-      h('span', { 'aria-hidden': 'true' }, '🧺'), h('span', {}, 'Empiece por revisar su alacena para saber qué puede preparar.')),
+      icono('alacena'), h('span', {}, 'Empiece por revisar su alacena para saber qué puede preparar.')),
     tocaRespaldar(ajustes, ahora) && h('a', { class: 'tarjeta enlace', href: '#/ajustes' },
-      h('span', { 'aria-hidden': 'true' }, '💾'), h('span', {}, 'Es buen momento para hacer un respaldo de sus datos.')),
+      icono('respaldo'), h('span', {}, 'Es buen momento para hacer un respaldo de sus datos.')),
     tarjetaMedidas(fechaISO(ahora), redibujar),
     tarjetaPeso(fechaISO(ahora), redibujar),
     plan.tiempos.map((t) => tarjetaTiempo(t, dia, fechaISO(ahora), redibujar)),

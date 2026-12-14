@@ -8,6 +8,7 @@ import { sugerirPeso } from '../logic/progresion.js';
 import { avisar, boton, confirmar, h, pedirTexto, titulo, volver } from '../ui.js';
 import { nota } from './comun.js';
 import { rutaEjercicio, tarjetaResumen, textoFila, textoObjetivo } from './gym-comun.js';
+import { icono } from '../iconos.js';
 
 const COLUMNAS = {
   reps: [{ campo: 'kg', texto: 'kg' }, { campo: 'reps', texto: 'Reps', entero: true }, { campo: 'rir', texto: 'RIR', entero: true, max: 10 }],
@@ -50,7 +51,7 @@ function filaTabla(ejercicio, fila, anterior, redibujar) {
     h('th', { scope: 'row' }, String(fila.serie)),
     h('td', { class: 'previa' }, previa ? textoFila(anterior, previa) : '—'),
     COLUMNAS[ejercicio.tipo].map((c) => h('td', {}, entrada(ejercicio, fila, c, previa))),
-    h('td', {}, boton('✓', async () => {
+    h('td', {}, boton(icono('check'), async () => {
       const obligatorio = campoObligatorio(ejercicio.tipo);
       const malo = tr.querySelector('[aria-invalid]');
       if (!fila.hecha && (malo || !filaCompleta(ejercicio.tipo, fila))) {
@@ -77,7 +78,7 @@ function opciones(ejercicio, indice, redibujar) {
   texto.value = ejercicio.nota;
   return h('details', { open: abiertos.has(clave) },
     h('summary', { onclick: (e) => (e.currentTarget.parentElement.open ? abiertos.delete(clave) : abiertos.add(clave)) },
-      ejercicio.nota ? 'Nota y opciones 📝' : 'Nota y opciones'),
+      h('span', { class: 'con-icono' }, 'Nota y opciones', ejercicio.nota && icono('nota'))),
     texto,
     boton('Reemplazar ejercicio', async () => {
       const nombre = await pedirTexto({
@@ -88,8 +89,8 @@ function opciones(ejercicio, indice, redibujar) {
       if (nombre) await cambiar(reemplazarEjercicio(activo.ejercicios, indice, nombre, estado.entrenos));
     }, { foco: `${clave}-reemplazar` }),
     h('div', { class: 'fila' },
-      indice > 0 && boton('↑ Subir', () => cambiar(mover(activo.ejercicios, indice, -1)), { foco: `${clave}-subir` }),
-      indice < activo.ejercicios.length - 1 && boton('↓ Bajar', () => cambiar(mover(activo.ejercicios, indice, 1)), { foco: `${clave}-bajar` })));
+      indice > 0 && boton([icono('subir'), 'Subir'], () => cambiar(mover(activo.ejercicios, indice, -1)), { foco: `${clave}-subir` }),
+      indice < activo.ejercicios.length - 1 && boton([icono('bajar'), 'Bajar'], () => cambiar(mover(activo.ejercicios, indice, 1)), { foco: `${clave}-bajar` })));
 }
 
 function tarjetaEjercicio(ejercicio, indice, pendiente, redibujar) {
@@ -102,7 +103,7 @@ function tarjetaEjercicio(ejercicio, indice, pendiente, redibujar) {
     h('p', { class: 'suave' }, textoObjetivo(ejercicio)),
     consejo && nota(consejo, '📈'),
     h('table', { class: `t-${ejercicio.tipo}` },
-      h('thead', {}, h('tr', {}, ['Serie', 'Anterior', ...COLUMNAS[ejercicio.tipo].map((c) => (c.campo === 'kg' && esAsistida(ejercicio.nombre) ? 'Ayuda' : c.texto)), '✓']
+      h('thead', {}, h('tr', {}, ['Serie', 'Anterior', ...COLUMNAS[ejercicio.tipo].map((c) => (c.campo === 'kg' && esAsistida(ejercicio.nombre) ? 'Ayuda' : c.texto)), [icono('check'), h('span', { class: 'oculto' }, 'Hecha')]]
         .map((t) => h('th', { scope: 'col' }, t)))),
       h('tbody', {}, filas.map((f) => filaTabla(ejercicio, f, anterior, redibujar)))),
     h('div', { class: 'fila' },

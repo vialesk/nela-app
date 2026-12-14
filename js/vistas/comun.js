@@ -3,12 +3,13 @@ import { comidaDe, estado, quitarComida, registrarComida } from '../estado.js';
 import { fechaISO } from '../logic/fechas.js';
 import { superaCarneRoja } from '../logic/carne-roja.js';
 import { avisar, boton, detalleEstado, etiquetaOpcion, h } from '../ui.js';
+import { icono } from '../iconos.js';
 
 export const NOMBRE_DIA = {
   lunes: 'Lunes', martes: 'Martes', miercoles: 'Miércoles', jueves: 'Jueves', viernes: 'Viernes', sabado: 'Sábado', domingo: 'Domingo',
 };
 
-export const nota = (texto, icono = '💡') => h('p', { class: 'nota' }, h('span', { 'aria-hidden': 'true' }, icono), h('span', {}, texto));
+export const nota = (texto, emoji = '💡') => h('p', { class: 'nota' }, icono(emoji), h('span', {}, texto));
 
 export function notaCarneRoja(opcion) {
   if (!superaCarneRoja(estado.plan, estado.comidas, new Date(), opcion)) return null;
