@@ -2,7 +2,7 @@
 
 App instalable en iPhone para ver qué comer en cada tiempo, saber si hay ingredientes en la alacena, armar la lista de compras, registrar los entrenos del gym y seguir el peso y las medidas. Funciona sin conexión y sin servidor: los datos de uso quedan solo en el teléfono.
 
-**Estado:** las cuatro fases están hechas. Falta la prueba conjunta en iPhone (ver la lista al final). Los planes aprobados de cada fase, desde la 2, están en `docs/`.
+**Estado:** las cinco fases están hechas; la Fase 5 es el rediseño visual al estilo iOS. Falta la prueba conjunta en iPhone (ver la lista al final). Los planes aprobados de cada fase, desde la 2, están en `docs/`.
 
 ## Instalar en el iPhone
 
@@ -68,9 +68,11 @@ npm run iconos   vuelve a generar icons/
 - `js/estado.js` y `js/db.js`: datos en memoria e IndexedDB (`alacena`, `comidas`, `entrenos`, `rutinas`, `pesos`, `medidas`, `meta`). Peso y medidas tienen un registro por fecha. La alacena guarda las unidades en casa como `porciones`; cada comida guarda en `descontado` lo que restó. Para cambiar los almacenes, agregue una migración al final de `MIGRACIONES`; no modifique las anteriores.
 - `js/entreno-activo.js`: entreno en curso, descanso, sonido y pantalla encendida.
 - `js/vistas/grafico.js`: gráfico de peso en SVG propio, sin librerías.
-- `tests/contraste.test.js`: revisa que los colores de `css/app.css` cumplan contraste AA en modo claro y oscuro. Si cambia un color, corra `npm test`.
+- `js/iconos.js`: íconos propios en SVG (24×24, trazo redondeado). No use SF Symbols ni recursos de Apple: su licencia no permite usarlos en la web.
+- `css/app.css`: estilo iOS por capas (colores y tipos, base, componentes, vidrio, animación, preferencias de accesibilidad). El vidrio va solo en barras, sheets y elementos flotantes.
+- `tests/contraste.test.js`: revisa que los colores de `css/app.css` cumplan contraste AA en modo claro y oscuro, también el texto sobre vidrio con el peor color que pueda pasar por debajo. Si cambia un color o la opacidad del vidrio (`--vidrio-alfa`), corra `npm test`.
 
-## Prueba en el iPhone (unos 20 minutos)
+## Prueba en el iPhone (unos 25 minutos)
 
 Ninguna fase se ha probado todavía en un iPhone; probar en Android no cierra esta lista. Hágala de una vez, en este orden: cada paso deja listo el siguiente. Tenga a mano audífonos o el volumen alto y el interruptor de silencio apagado.
 
@@ -80,6 +82,16 @@ Ninguna fase se ha probado todavía en un iPhone; probar en Android no cierra es
 - [ ] Compartir → «Agregar a pantalla de inicio»; la app abre desde el ícono a pantalla completa, sin tapar la hora ni la barra inferior, y ya no muestra la tarjeta.
 - [ ] Se lee bien en modo claro y oscuro (cambie el modo en el Centro de control).
 - [ ] Con Ajustes → Pantalla y brillo → Tamaño del texto más grande, la app crece y nada se corta. Vuelva al tamaño normal.
+
+**1b. Estilo iOS (4 min)**
+
+- [ ] La barra de pestañas flota como cápsula de vidrio y el contenido pasa por debajo; el último elemento de cada pantalla se ve completo.
+- [ ] Al bajar en Hoy o Alacena, el título grande pasa a la barra de arriba y el contenido se desvanece bajo ella.
+- [ ] Entrar a un detalle se desliza desde la derecha y «‹ Atrás» vuelve deslizando; cambiar de pestaña solo funde.
+- [ ] En Alacena, la píldora de Inventario/Compras y la de 15/7 días se deslizan.
+- [ ] Borrar un registro de peso abre una hoja desde abajo: se cierra al deslizarla hacia abajo, y el foco (con VoiceOver) vuelve al botón.
+- [ ] Ajustes del iPhone → Accesibilidad → Pantalla y tamaño de texto: con «Reducir transparencia» las barras son sólidas; con «Aumentar contraste» los bordes se marcan; con «Reducir movimiento» (en Movimiento) no hay deslizamientos.
+- [ ] El scroll de Hoy y Alacena se siente fluido.
 
 **2. Alacena y comidas (4 min)**
 
@@ -100,7 +112,7 @@ Use la sesión de hoy (o Lower A) y anote solo dos series del primer ejercicio.
 - [ ] Reemplazar, reordenar, agregar y quitar series se hace con una mano; Descartar pide confirmación.
 - [ ] Antes de empezar, la cena decía «si entrena hoy»; con el entreno de fuerza en curso, muestra el extra de arroz.
 - [ ] **Terminar** muestra el resumen; guárdelo. Al abrir otra vez la sesión, «Anterior» aparece lleno.
-- [ ] En el historial, «Corregir entreno» cambia un valor y «Anterior» cambia con él. Borrar pide confirmación en el modal propio (toque Cancelar).
+- [ ] En el historial, «Corregir entreno» cambia un valor y «Anterior» cambia con él. Borrar pide confirmación en la hoja propia (toque Cancelar).
 - [ ] Editar la sesión y restaurarla no borra el historial.
 
 **4. Compras sin conexión (3 min)**

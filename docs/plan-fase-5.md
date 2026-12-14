@@ -120,6 +120,11 @@ Esta fase solo cambia la presentación. Se aproxima el estilo con CSS, sin recur
 4. **Pantallas:** se puede cambiar su marcado (clases, íconos, sheets y transiciones), sin cambiar textos, datos ni comportamiento.
 5. **Capturas:** la primera pantalla de cada vista, más una con scroll en Hoy y en Alacena.
 
+## Resultado
+
+- **Capturas:** antes y después en `docs/capturas-fase-5/`, 7 vistas × claro y oscuro, a 390 px.
+- **Fluidez:** Chrome sin GPU, desplazando 180 cuadros. A CPU normal, el 100 % de los cuadros llega a tiempo con vidrio. A CPU ×4, entre el 95 % y el 98 % de los cuadros llega a tiempo, con vidrio y sin vidrio por igual: el vidrio no empeora el scroll. La meta fija de 95 % bajo 16.7 ms resultó sensible al ruido de la medición, así que la prueba compara con y sin vidrio en la misma corrida.
+
 ## Condiciones
 
 - **View Transitions** con detección de soporte. Sin ellas, la navegación funciona igual, sin animación.
