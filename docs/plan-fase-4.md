@@ -1,6 +1,6 @@
 # Plan de la Fase 4: progreso y pulido
 
-**Estado: pendiente de aprobación.** Rama: `fase-4-progreso`.
+Aprobado el 14/12/2026, con los ajustes ya incorporados. Rama: `fase-4-progreso`.
 
 ## 1. Peso en ayunas
 
@@ -45,7 +45,10 @@ Son conteos, sin lenguaje de culpa.
 ## 5. Cierre
 
 - **README final:** instalación, uso diario en 5 pasos, respaldo, cómo actualizar `plan.json` y cómo publicar.
-- **Una sola lista de verificación** para la prueba conjunta en iPhone de las Fases 1 a 4 (pendiente de confirmar: el texto del alcance llegó cortado aquí).
+- **Una sola lista de verificación para el iPhone** que junte los pendientes de las Fases 1 a 4, ordenada para hacerla de una vez en unos 20 minutos.
+  - Va en el README como sección propia, con casillas.
+  - Empieza por la instalación desde Safari y termina con el respaldo.
+  - Agrupa lo que se puede probar junto; por ejemplo, un entreno corto cubre el descanso con la pantalla bloqueada, el sonido y la pantalla encendida.
 
 ## Archivos
 
@@ -76,10 +79,10 @@ Son conteos, sin lenguaje de culpa.
    - recorrer todas las pantallas con el teclado.
 3. **Android y la prueba conjunta en iPhone,** con la lista única.
 
-## Decisiones pendientes
+## Decisiones tomadas
 
-1. ¿Cómo termina el punto 5 («Una sola lista de…»)? Se asume: lista de verificación única para la prueba conjunta en iPhone.
-2. Progreso como pantalla que se abre desde Hoy, sin quinta pestaña.
-3. Un registro de peso y de medidas por fecha; repetir la fecha lo reemplaza con confirmación.
-4. «Más tarde» en el aviso de medidas pospone 3 días.
-5. El gráfico muestra 8 semanas y la banda del ritmo parte del primer promedio con datos suficientes.
+1. **Punto 5:** lista única de unos 20 minutos, de la instalación al respaldo, con pruebas agrupadas.
+2. **Progreso:** pantalla que se abre desde Hoy, sin quinta pestaña.
+3. **Peso y medidas:** un registro por fecha; repetir la fecha lo reemplaza con confirmación.
+4. **Aviso de medidas:** «Más tarde» lo pospone 3 días.
+5. **Gráfico:** 8 semanas; la banda del ritmo parte del primer promedio con datos suficientes.
