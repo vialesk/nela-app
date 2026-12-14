@@ -42,7 +42,30 @@ const barra = document.getElementById('barra');
 const [barraIzq, barraTitulo, barraDer] = barra.children;
 let observador = null;
 
-for (const a of document.querySelectorAll('#pestanas a[data-icono]')) a.prepend(icono(a.dataset.icono));
+// Pestañas: ícono y nombre. La activa muestra el nombre; las demás lo guardan para lectores de pantalla.
+const pestanas = document.getElementById('pestanas');
+for (const a of pestanas.querySelectorAll('a[data-icono]')) {
+  a.replaceChildren(icono(a.dataset.icono), h('span', { class: 'nombre-pestana' }, a.textContent.trim()));
+}
+
+/** Con texto grande el nombre de la pestaña activa puede no caber: entonces se muestran solo íconos. */
+function ajustarPestanas() {
+  pestanas.classList.remove('solo-iconos');
+  const activa = pestanas.querySelector('a[aria-current]');
+  const nombre = activa?.querySelector('.nombre-pestana');
+  if (!nombre) return;
+  // Se calcula con el estilo y no con el ancho actual, que puede estar a mitad de la animación.
+  const px = (v) => parseFloat(v) || 0;
+  const estilo = getComputedStyle(pestanas);
+  const ea = getComputedStyle(activa);
+  const ico = activa.querySelector('.ico').getBoundingClientRect().width;
+  const inactiva = 48; // ancho fijo de una pestaña inactiva en css/app.css
+  const otras = pestanas.children.length - 1;
+  const espacio = pestanas.clientWidth - px(estilo.paddingLeft) - px(estilo.paddingRight) - px(estilo.columnGap) * otras - inactiva * otras;
+  const necesita = ico + nombre.scrollWidth + px(ea.paddingLeft) + px(ea.paddingRight) + 0.45 * px(getComputedStyle(document.documentElement).fontSize); // el hueco .45rem entre ícono y nombre
+  pestanas.classList.toggle('solo-iconos', necesita > espacio + 0.5);
+}
+new ResizeObserver(() => ajustarPestanas()).observe(pestanas);
 
 /**
  * Barra superior al estilo iOS: «volver» y las acciones del título pasan a la barra;
@@ -100,6 +123,7 @@ function dibujar({ enfocarTitulo = false } = {}) {
   const destino = enfocarTitulo ? contenedor.querySelector('h1') : foco && contenedor.querySelector(`[data-foco="${CSS.escape(foco)}"]`);
   destino?.focus({ preventScroll: true });
   montarBarra();
+  ajustarPestanas();
   pintar();
   mantenerEncendida(ruta.nombre === 'entreno');
 }
