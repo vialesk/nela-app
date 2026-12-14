@@ -1,6 +1,6 @@
 # Plan de la Fase 3: corregir entrenos, lista de compras y consumo
 
-**Estado: pendiente de aprobación.** Rama: `fase-3-compras`.
+Aprobado el 14/12/2026, con los ajustes ya incorporados. Rama: `fase-3-compras`.
 
 ## 1. Corregir y borrar un entreno guardado (primer punto)
 
@@ -25,19 +25,22 @@ En el detalle de un entreno del historial:
 ## 3. Lista de compras
 
 - Segmento **Inventario · Compras** en la Alacena, con horizonte de **15 días** (por defecto) o 7 días, que se recuerda.
-- **Porciones necesarias:** los ingredientes de la **opción 1** de cada día del horizonte, desde hoy, más el extra de `dia_fuerza` en los días de fuerza del calendario. La clara se suma al huevo 1:1, según su nota.
+- **Desde cuándo:** el siguiente tiempo de comida de hoy que no esté registrado. Los tiempos que ya pasaron y los registrados no cuentan. Hoy es el día 1 del horizonte.
+- **Porciones necesarias:** los ingredientes de la **opción 1** de cada tiempo del horizonte, más el extra de `dia_fuerza` en los días de fuerza del calendario cuya cena esté dentro del horizonte. La clara se suma al huevo 1:1, según su nota.
 - **Unidades a comprar:** `ceil(max(0, necesarias − en casa) / porciones_por_unidad)`. Da lo mismo que `ceil(necesarias / ppu) − en casa` cuando las unidades son enteras, y no compra de más cuando quedan fracciones.
 - **Sin unidades anotadas:**
   - No hay, Poco o Sin revisar → comprar lo necesario (Sin revisar con su etiqueta);
   - Hay → no comprar, pero mostrarlo como «Revisar».
-- **Sin `porciones_por_unidad`:** recordatorio sin cantidad.
+- **Gallo pinto:** se convierte en arroz y frijoles con `receta` (porciones por cada porción de gallo pinto, aproximado). Si en el futuro falta `receta`, queda como recordatorio: «Prepárelo con arroz y frijoles: ≈ N porciones de ¼ tz».
+- **Fruta:** sigue `plan.json` (`porciones_por_unidad: 1`) y se muestra como «≈ N frutas».
+- **Sin `porciones_por_unidad`** (vegetales): recordatorio sin cantidad.
 - Lista agrupada por `seccion`, con casillas. Las casillas se guardan para no perderlas si se cierra la app a media compra.
 - **«Terminar compra»** aplica lo marcado: cada ingrediente pasa a Hay y suma sus unidades si las cuenta. Hasta entonces se puede desmarcar.
 - Todos los números llevan «≈».
 
 ## 4. Consumo
 
-- «Comí esta» resta las porciones de la opción a los ingredientes que llevan unidades. La clara resta del huevo.
+- «Comí esta» resta las porciones de la opción a los ingredientes que llevan unidades. La clara resta del huevo. El gallo pinto resta arroz y frijoles según `receta`. El arroz extra de los días de fuerza no se descuenta.
 - **Cada comida guarda lo que restó,** para que «Deshacer» o cambiar de opción lo devuelvan exacto.
 - Siempre se puede corregir a mano con el stepper o los botones de estado.
 
@@ -73,8 +76,9 @@ En el detalle de un entreno del historial:
    - actualizar desde `main` con datos de la Fase 2.
 3. **Android y luego iPhone,** con la lista del README ampliada.
 
-## Decisiones pendientes
+## Decisiones tomadas
 
-1. **Fruta.** El prompt la pone entre los ingredientes sin `porciones_por_unidad`, pero `plan.json` le da 1. Recomendación: seguir `plan.json`, que dice comprar ≈ 15 frutas para 15 días.
-2. **Gallo pinto.** El prompt dice que se convierte en arroz y frijoles, pero `plan.json` no dice cuánto de cada uno. Recomendación: no inventar cantidades. Mostrarlo como recordatorio («Prepárelo con arroz y frijoles: ≈ N porciones de ¼ tz») y asegurar que arroz y frijoles aparezcan en la lista, al menos como «Revisar».
-3. **Qué no resta el consumo.** Recomendación: el gallo pinto no resta arroz ni frijoles, porque se cocina aparte y no hay proporción; el extra de arroz de los días de fuerza tampoco, porque no se registra si se comió. Ambos se corrigen a mano.
+1. **Fruta:** se sigue `plan.json` («≈ N frutas»).
+2. **Gallo pinto:** se agregó a `data/plan.json`, solo en `gallo_pinto`, `"receta": {"arroz": 0.5, "frijoles": 0.17}` (proporción 2:1). Como el ingrediente ya tenía `nota`, la aclaración de que es aproximado va en `nota_receta`. Si falta `receta`, se usa el recordatorio.
+3. **Consumo:** el gallo pinto descuenta según `receta`; el arroz extra de fuerza no se descuenta.
+4. **Inicio de la lista:** el siguiente tiempo de comida de hoy que no esté registrado.
