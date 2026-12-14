@@ -6,6 +6,18 @@ import { sinNombrePropio } from '../logic/plan.js';
 import { avisar, boton, confirmar, h, titulo, volver } from '../ui.js';
 import { nota } from './comun.js';
 
+/** Qué trae el respaldo y qué reemplaza; los respaldos anteriores dejan igual lo que no traen. */
+function textoImportar(datos, exportado) {
+  const partes = [`${datos.alacena.length} ingredientes`, `${datos.comidas.length} comidas`];
+  if (datos.entrenos) partes.push(`${datos.entrenos.length} entrenos`);
+  if (datos.pesos) partes.push(`${datos.pesos.length} pesos`, `${datos.medidas.length} medidas`);
+  const quedan = [!datos.entrenos && 'sus entrenos', !datos.pesos && 'su peso', !datos.pesos && 'sus medidas'].filter(Boolean);
+  const lista = partes.slice(0, -1).join(', ') + ' y ' + partes.at(-1);
+  return `Es del ${fechaCorta(new Date(exportado))}: ${lista}. ${quedan.length
+    ? `Es de una versión anterior: reemplaza lo que trae, y ${quedan.join(', ').replace(/, ([^,]*)$/, ' y $1')} quedan igual.`
+    : 'Reemplaza todos los datos que hay ahora en la app.'}`;
+}
+
 async function importar(archivo, redibujar) {
   let respaldo;
   try {
@@ -17,7 +29,7 @@ async function importar(archivo, redibujar) {
   const { datos, exportado } = respaldo;
   const si = await confirmar({
     titulo: '¿Importar este respaldo?',
-    texto: `Es del ${fechaCorta(new Date(exportado))}: ${datos.alacena.length} ingredientes, ${datos.comidas.length} comidas${datos.entrenos ? ` y ${datos.entrenos.length} entrenos. Reemplaza todos los datos que hay ahora en la app.` : '. Es de una versión anterior: reemplaza alacena, comidas y ajustes, y sus entrenos quedan igual.'}`,
+    texto: textoImportar(datos, exportado),
     si: 'Importar',
   });
   if (!si) return;

@@ -88,11 +88,11 @@ function historial(almacen, filas, redibujar) {
   };
   return [
     h('ul', { class: 'lista' }, (todos ? filas : filas.slice(0, VISIBLES)).map((r) => h('li', {},
-      h('div', { class: 'ingrediente' }, h('span', {}, h('span', { class: 'nombre' }, fecha(r.fecha)), h('small', {}, describir(almacen, r)),
+      h('div', { class: 'ingrediente registro-fila' }, h('span', {}, h('span', { class: 'nombre' }, fecha(r.fecha)), h('small', {}, describir(almacen, r)),
         r.cambio && Object.keys(r.cambio).length > 0 && h('small', {}, `Cambio: ${Object.entries(r.cambio).map(([c, v]) => `${c} ${conSigno(v, 'cm')}`).join(' · ')}`)),
       h('div', { class: 'fila' },
-        boton('Corregir', corregir(r), { foco: `${almacen}-${r.fecha}-corregir`, 'aria-label': `Corregir registro del ${fecha(r.fecha)}` }),
-        boton('Borrar', borrar(r), { clase: 'peligro', foco: `${almacen}-${r.fecha}-borrar`, 'aria-label': `Borrar registro del ${fecha(r.fecha)}` })))))),
+        boton('Corregir', corregir(r), { foco: `${almacen}-${r.fecha}-corregir`, 'aria-label': `Corregir ${ESQUEMAS[almacen].nombre} del ${fecha(r.fecha)}` }),
+        boton('Borrar', borrar(r), { clase: 'peligro', foco: `${almacen}-${r.fecha}-borrar`, 'aria-label': `Borrar ${ESQUEMAS[almacen].nombre} del ${fecha(r.fecha)}` })))))),
     filas.length > VISIBLES && boton(todos ? 'Ver menos' : `Ver los ${filas.length} registros`, () => {
       if (todos) verTodos.delete(almacen); else verTodos.add(almacen);
       redibujar();
