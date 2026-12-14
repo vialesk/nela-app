@@ -1,5 +1,5 @@
 // Cambie VERSION en cada release: así los teléfonos descargan los archivos nuevos.
-const VERSION = '2.0.0';
+const VERSION = '2.1.0';
 
 // github.io comparte almacenamiento entre proyectos: el prefijo evita tocar cachés ajenas.
 const PREFIJO = 'mi-plan-';
