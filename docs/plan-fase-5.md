@@ -1,6 +1,6 @@
 # Plan de la Fase 5: rediseño visual estilo iOS 27
 
-**Estado: pendiente de aprobación.** Rama: `fase-5-estilo-ios`.
+Aprobado el 14/12/2026, con los ajustes ya incorporados. Rama: `fase-5-estilo-ios`.
 
 Esta fase solo cambia la presentación. Se aproxima el estilo con CSS, sin recursos de Apple.
 
@@ -112,10 +112,18 @@ Esta fase solo cambia la presentación. Se aproxima el estilo con CSS, sin recur
 
 `VERSION` pasa a 2.0.0, porque cambia todo el aspecto. La lista del iPhone en el README suma un bloque corto de estilo.
 
-## Decisiones pendientes
+## Decisiones tomadas
 
-1. **Color de acento:** ¿verde (el de la app hoy, en verde de sistema) o azul de sistema, como el tinte por defecto de iOS? Recomiendo **verde de sistema** para identidad, con azul solo para enlaces de texto, como hace Salud.
-2. **Íconos:** ¿propios o Lucide? Recomiendo **propios**: son unos 25, sin descargas ni aviso de licencia. Con Lucide (licencia ISC, libre) habría que traer sus SVG al repo y agregar su aviso de licencia.
-3. **Interruptores:** no hay ajustes de sí/no. ¿Dejo solo el estilo o quiere alguno nuevo? Agregar uno sería un cambio de lógica, fuera de esta fase. Recomiendo **solo el estilo**.
-4. **«Solo presentación»:** ¿de acuerdo con que cambie el marcado de `js/vistas/*`, `js/ui.js` y `js/app.js` (clases, íconos, sheets, transiciones) sin cambiar textos, datos ni comportamiento?
-5. **Capturas:** solo la primera pantalla (390×844) o la página completa. Recomiendo **primera pantalla** (más liviana); en Hoy y Alacena agrego una segunda captura con scroll para mostrar el vidrio sobre contenido.
+1. **Acento:** verde de sistema; en texto, la variante de contraste aumentado. El azul queda solo para enlaces de texto.
+2. **Íconos:** propios.
+3. **Interruptores:** no se agregan; solo queda el estilo listo.
+4. **Pantallas:** se puede cambiar su marcado (clases, íconos, sheets y transiciones), sin cambiar textos, datos ni comportamiento.
+5. **Capturas:** la primera pantalla de cada vista, más una con scroll en Hoy y en Alacena.
+
+## Condiciones
+
+- **View Transitions** con detección de soporte. Sin ellas, la navegación funciona igual, sin animación.
+- **Sheets:** conservan lo de la Fase 4.
+  - el foco entra a la hoja;
+  - Escape o deslizar hacia abajo la cierra;
+  - el foco vuelve al botón que la abrió.
