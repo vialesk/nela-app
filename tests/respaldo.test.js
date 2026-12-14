@@ -9,9 +9,9 @@ const entreno = () => ({
     filas: [{ serie: 1, kg: 42.5, reps: 10, rir: null, hecha: true, hora: 1 }] }],
 });
 const datos = () => ({
-  alacena: [{ id: 'huevo', estado: 'poco', actualizado: ahora.toISOString() }],
+  alacena: [{ id: 'huevo', estado: 'poco', actualizado: ahora.toISOString(), porciones: 4 }, { id: 'pan', estado: 'hay', actualizado: ahora.toISOString() }],
   comidas: [{ fecha: '2026-12-07', tiempo: 'cena', opcionId: 'cen_pollo', nombre: 'X', carne_roja: false,
-    macros: { kcal: 1, proteina: 1, carbos: 1, grasa: 1 }, hora: ahora.toISOString() }],
+    macros: { kcal: 1, proteina: 1, carbos: 1, grasa: 1 }, hora: ahora.toISOString(), descontado: { huevo: 4 } }],
   ajustes: { primerUso: ahora.toISOString(), ultimoRespaldo: ahora.toISOString(), horas: { desayuno: '09:00' } },
   entrenos: [{ ...entreno(), fin: ahora.toISOString() }],
   rutinas: [{ id: 'cardio', base: '[]', ejercicios: [{ nombre: 'Remo', series: 1, reps: '20 min', descanso_s: 0 }] }],
@@ -35,7 +35,8 @@ test('rechaza archivos ajenos, dañados o de otro formato', () => {
     con((r) => { r.datos.comidas[0].macros = null; }), con((r) => { r.datos.comidas.push(null); }),
     con((r) => { r.datos.ajustes.horas.desayuno = '25:00'; }), con((r) => { delete r.datos.ajustes; }),
     con((r) => { delete r.datos.entrenos; }), con((r) => { delete r.datos.entrenos[0].fin; }), con((r) => { r.datos.activo.ejercicios = 3; }),
-    con((r) => { r.datos.entrenos[0].ejercicios[0].filas[0].reps = 'x'; }), con((r) => { r.datos.rutinas[0].ejercicios = []; })];
+    con((r) => { r.datos.entrenos[0].ejercicios[0].filas[0].reps = 'x'; }), con((r) => { r.datos.rutinas[0].ejercicios = []; }),
+    con((r) => { r.datos.alacena[0].porciones = -1; }), con((r) => { r.datos.comidas[0].descontado = { huevo: 'x' }; })];
   for (const m of malos) assert.throws(() => leerRespaldo(m), Error, m);
 });
 

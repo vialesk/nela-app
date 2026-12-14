@@ -3,13 +3,18 @@ import * as db from './db.js';
 import { erroresDelPlan, indexarPlan } from './logic/plan.js';
 import { diaDe, fechaISO, HORAS_POR_DEFECTO, horasValidas } from './logic/fechas.js';
 import { editarSesion, fuerzaHoy, sesionVigente } from './logic/rutina.js';
+import { HORIZONTES } from './logic/compras.js';
+import { conPorciones, descontar, devolver } from './logic/consumo.js';
 
 export const estado = {
   plan: null, alacena: new Map(), comidas: [], ajustes: {},
   entrenos: [], // del más antiguo al más reciente
   rutinas: new Map(), // solo las sesiones editadas
   activo: null, // entreno en curso; lo maneja entreno-activo.js
+  compra: null, // { horizonte, marcados }: casillas de la compra en curso; no va en el respaldo
 };
+
+const compraNueva = () => ({ horizonte: HORIZONTES[0], marcados: [] });
 
 let filasAlacena = new Map();
 let planTexto = null;
@@ -33,9 +38,10 @@ function usarDatos({ alacena, comidas, ajustes, entrenos, rutinas, activo }) {
 const ajustesNuevos = () => ({ primerUso: new Date().toISOString(), ultimoRespaldo: null, horas: null });
 
 export async function cargarDatos() {
-  const [alacena, comidas, entrenos, rutinas, ajustes, plan, activo] = await Promise.all([
+  const [alacena, comidas, entrenos, rutinas, ajustes, plan, activo, compra] = await Promise.all([
     ...['alacena', 'comidas', 'entrenos', 'rutinas'].map(db.leerTodo),
-    ...['ajustes', 'plan', 'entrenoActivo'].map((clave) => db.leer('meta', clave))]);
+    ...['ajustes', 'plan', 'entrenoActivo', 'compra'].map((clave) => db.leer('meta', clave))]);
+  estado.compra = compra ?? compraNueva();
   usarDatos({ alacena, comidas, entrenos, rutinas, activo: activo ?? null, ajustes: ajustes ?? ajustesNuevos() });
   if (!ajustes) await db.guardar('meta', estado.ajustes, 'ajustes');
   if (plan && !erroresDelPlan(plan).length) usarPlan(plan);
@@ -65,31 +71,96 @@ export async function actualizarPlan() {
   return anterior && anterior !== crudo.version ? 'version_nueva' : 'cambio';
 }
 
+export const filaAlacena = (id) => filasAlacena.get(id);
+
+function usarFilas(filas) {
+  for (const f of filas) {
+    filasAlacena.set(f.id, f);
+    estado.alacena.set(f.id, f.estado);
+  }
+}
+const cambiosAlacena = (filas) => filas.map((valor) => ({ almacen: 'alacena', valor }));
+
+/** Estado a mano. «No hay» deja en 0 las unidades que se estén contando. */
 export async function marcarIngrediente(id, valor) {
-  const fila = { ...filasAlacena.get(id), id, estado: valor, actualizado: new Date().toISOString() };
+  const anterior = filasAlacena.get(id);
+  const fila = { ...anterior, id, estado: valor, actualizado: new Date().toISOString() };
+  if (valor === 'no_hay' && anterior?.porciones != null) fila.porciones = 0;
   await db.guardar('alacena', fila);
-  filasAlacena.set(id, fila);
-  estado.alacena.set(id, valor);
+  usarFilas([fila]);
+}
+
+/** Unidades en casa, en porciones. null deja de contarlas y conserva el estado. */
+export async function fijarPorciones(id, porciones) {
+  const anterior = filasAlacena.get(id) ?? { id, estado: 'sin_revisar' };
+  let fila;
+  if (porciones == null) {
+    const { porciones: _, ...resto } = anterior;
+    fila = resto;
+  } else {
+    fila = conPorciones({ ...anterior, id }, porciones, estado.plan.ingrediente.get(id), new Date());
+  }
+  if (fila.estado === 'sin_revisar') return; // dejar de contar algo que nunca se revisó: no hay nada que guardar
+  await db.guardar('alacena', fila);
+  usarFilas([fila]);
 }
 
 const otraComida = (fecha, tiempo) => (c) => c.fecha !== fecha || c.tiempo !== tiempo;
 
 export const comidaDe = (fecha, tiempo) => estado.comidas.find((c) => c.fecha === fecha && c.tiempo === tiempo);
 
-/** Guarda la comida de hoy. Copia nombre y macros para que el historial no cambie con el plan. */
+/** Devuelve a la alacena lo que descontó una comida; da las filas cambiadas y la alacena resultante. */
+function devolverComida(comida, ahora) {
+  const filas = comida ? devolver(estado.plan, filasAlacena, comida.descontado, ahora) : [];
+  return { filas, alacena: new Map([...filasAlacena, ...filas.map((f) => [f.id, f])]) };
+}
+
+/**
+ * Guarda la comida de hoy y la descuenta de la alacena (solo lo que cuenta unidades).
+ * Copia nombre y macros para que el historial no cambie con el plan. Devuelve true si descontó algo.
+ */
 export async function registrarComida(opcion) {
   const ahora = new Date();
+  const fecha = fechaISO(ahora);
+  const previa = devolverComida(comidaDe(fecha, opcion.tiempo), ahora);
+  const { filas, descontado } = descontar(estado.plan, previa.alacena, opcion, ahora);
   const comida = {
-    fecha: fechaISO(ahora), tiempo: opcion.tiempo, opcionId: opcion.id, nombre: opcion.nombre,
-    macros: opcion.macros, carne_roja: Boolean(opcion.carne_roja), hora: ahora.toISOString(),
+    fecha, tiempo: opcion.tiempo, opcionId: opcion.id, nombre: opcion.nombre,
+    macros: opcion.macros, carne_roja: Boolean(opcion.carne_roja), hora: ahora.toISOString(), descontado,
   };
-  await db.guardar('comidas', comida);
-  estado.comidas = [...estado.comidas.filter(otraComida(comida.fecha, comida.tiempo)), comida];
+  const cambiadas = [...new Map([...previa.filas, ...filas].map((f) => [f.id, f])).values()];
+  await db.escribir([...cambiosAlacena(cambiadas), { almacen: 'comidas', valor: comida }]);
+  usarFilas(cambiadas);
+  estado.comidas = [...estado.comidas.filter(otraComida(fecha, opcion.tiempo)), comida];
+  return Object.keys(descontado).length > 0;
 }
 
 export async function quitarComida(fecha, tiempo) {
-  await db.borrar('comidas', [fecha, tiempo]);
+  const { filas } = devolverComida(comidaDe(fecha, tiempo), new Date());
+  await db.escribir([...cambiosAlacena(filas), { almacen: 'comidas', borrar: [fecha, tiempo] }]);
+  usarFilas(filas);
   estado.comidas = estado.comidas.filter(otraComida(fecha, tiempo));
+}
+
+export async function guardarCompra(cambios) {
+  const compra = { ...estado.compra, ...cambios };
+  await db.guardar('meta', compra, 'compra');
+  estado.compra = compra;
+}
+
+/** Lo marcado pasa a Hay y suma sus unidades si se cuentan. Devuelve cuántos ingredientes cambiaron. */
+export async function terminarCompra(renglones) {
+  const ahora = new Date();
+  const filas = renglones.filter((r) => !r.ingrediente.preparado_con).map(({ id, ingrediente, unidades }) => {
+    const fila = filasAlacena.get(id) ?? { id };
+    if (fila.porciones != null && unidades) return conPorciones(fila, fila.porciones + unidades * ingrediente.porciones_por_unidad, ingrediente, ahora);
+    return { ...fila, id, estado: 'hay', actualizado: ahora.toISOString() };
+  });
+  const compra = { ...estado.compra, marcados: [] };
+  await db.escribir([...cambiosAlacena(filas), { almacen: 'meta', valor: compra, clave: 'compra' }]);
+  usarFilas(filas);
+  estado.compra = compra;
+  return filas.length;
 }
 
 export async function guardarAjustes(cambios) {
@@ -105,14 +176,26 @@ export const datosParaRespaldo = () => ({
   entrenos: estado.entrenos, rutinas: [...estado.rutinas.values()], activo: estado.activo,
 });
 
+/** Al importar o borrar, la compra en curso se descarta: sus casillas eran de otros datos. */
 export async function reemplazarDatos(datos) {
   await db.reemplazarDatos(datos);
   usarDatos(datos);
+  await guardarCompra({ marcados: [] });
 }
 
 export const borrarDatos = () => reemplazarDatos({
   alacena: [], comidas: [], ajustes: ajustesNuevos(), entrenos: [], rutinas: [], activo: null,
 });
+
+export async function guardarEntreno(entreno) {
+  await db.guardar('entrenos', entreno);
+  estado.entrenos = estado.entrenos.map((e) => (e.inicio === entreno.inicio ? entreno : e));
+}
+
+export async function borrarEntreno(inicio) {
+  await db.borrar('entrenos', inicio);
+  estado.entrenos = estado.entrenos.filter((e) => e.inicio !== inicio);
+}
 
 export const sesion = (id) => sesionVigente(estado.plan, estado.rutinas, id);
 

@@ -12,10 +12,12 @@ export const crearRespaldo = (datos, ahora) => ({ app: APP, formato: FORMATO, ex
 
 const texto = (v) => typeof v === 'string' && v.length > 0;
 const momento = (v) => texto(v) && !Number.isNaN(Date.parse(v));
-const alacenaOk = (a) => texto(a?.id) && ESTADOS.includes(a.estado) && momento(a.actualizado);
+const noNegativo = (v) => Number.isFinite(v) && v >= 0;
+const alacenaOk = (a) => texto(a?.id) && ESTADOS.includes(a.estado) && momento(a.actualizado) && (a.porciones == null || noNegativo(a.porciones));
 const comidaOk = (c) => /^\d{4}-\d{2}-\d{2}$/.test(c?.fecha) && texto(c.tiempo) && texto(c.opcionId)
   && texto(c.nombre) && momento(c.hora) && typeof c.carne_roja === 'boolean'
-  && ['kcal', 'proteina', 'carbos', 'grasa'].every((m) => Number.isFinite(c.macros?.[m]));
+  && ['kcal', 'proteina', 'carbos', 'grasa'].every((m) => Number.isFinite(c.macros?.[m]))
+  && (c.descontado == null || (typeof c.descontado === 'object' && Object.values(c.descontado).every(noNegativo)));
 const ajustesOk = (a) => a && typeof a === 'object' && momento(a.primerUso)
   && (a.ultimoRespaldo == null || momento(a.ultimoRespaldo))
   && (a.horas == null || (typeof a.horas === 'object' && Object.values(a.horas).every(esHora)));

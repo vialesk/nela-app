@@ -58,6 +58,17 @@ export const leerTodo = (almacen) => transaccion([almacen], 'readonly', (s) => s
 export const guardar = (almacen, valor, clave) => transaccion([almacen], 'readwrite', (s) => s(almacen).put(valor, clave));
 export const borrar = (almacen, clave) => transaccion([almacen], 'readwrite', (s) => s(almacen).delete(clave));
 
+/** Varios cambios en una sola transacción: [{ almacen, valor, clave? }] o [{ almacen, borrar: clave }]. */
+export function escribir(cambios) {
+  const almacenes = [...new Set(cambios.map((c) => c.almacen))];
+  return transaccion(almacenes, 'readwrite', (s) => {
+    for (const c of cambios) {
+      if ('borrar' in c) s(c.almacen).delete(c.borrar);
+      else s(c.almacen).put(c.valor, c.clave);
+    }
+  });
+}
+
 /** Pasa el entreno en curso al historial. */
 export const archivarEntreno = (entreno) => transaccion(['entrenos', 'meta'], 'readwrite', (s) => {
   s('entrenos').put(entreno);
