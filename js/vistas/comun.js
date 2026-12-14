@@ -21,9 +21,9 @@ export function botonComi(opcion, redibujar, clase = '') {
   const foco = `comi-${opcion.id}`;
   if (registrada?.opcionId === opcion.id) return botonDeshacer(registrada, redibujar, foco);
   return boton('Comí esta', async () => {
-    await registrarComida(opcion);
+    const desconto = await registrarComida(opcion);
     redibujar();
-    avisar('Comida registrada.');
+    avisar(desconto ? 'Comida registrada. Se descontó de la alacena.' : 'Comida registrada.');
   }, { clase, foco, 'aria-label': `Comí esta: ${opcion.nombre}` });
 }
 

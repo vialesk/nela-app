@@ -1,4 +1,5 @@
-import { estado, marcarIngrediente } from '../estado.js';
+import { estado, filaAlacena, fijarPorciones, marcarIngrediente } from '../estado.js';
+import { cantidad } from './unidades.js';
 import { ingredientesDeAlacena, usosPorIngrediente } from '../logic/plan.js';
 import { boton, ESTADOS_INGREDIENTE, etiquetaIngrediente, h, titulo, volver } from '../ui.js';
 
@@ -22,6 +23,28 @@ function porSeccion(ingredientes) {
   return [...grupos];
 }
 
+/** Título y segmento Inventario · Compras, compartidos por las dos pantallas. */
+export const cabeceraAlacena = (actual) => [
+  titulo('Alacena'),
+  h('nav', { class: 'segmento', 'aria-label': 'Alacena' }, [['inventario', '#/alacena', 'Inventario'], ['compras', '#/compras', 'Compras']]
+    .map(([id, ruta, texto]) => h('a', { href: ruta, 'aria-current': id === actual ? 'page' : null }, texto))),
+];
+
+/** Unidades en casa con −1 / +1 en la unidad de compra. Sin anotar, el + empieza a contar. */
+function unidades(i, redibujar) {
+  const ppu = i.porciones_por_unidad;
+  if (!ppu) return null;
+  const porciones = filaAlacena(i.id)?.porciones;
+  const contando = porciones != null;
+  const cambiar = (n) => async () => { await fijarPorciones(i.id, n); redibujar(); };
+  return h('div', { class: 'unidades' },
+    h('span', {}, h('small', {}, 'En casa'), contando ? cantidad(porciones / ppu, i) : h('span', { class: 'suave' }, 'Sin anotar')),
+    h('div', { class: 'fila' },
+      contando && boton('−', cambiar(Math.max(0, porciones - ppu)), { foco: `${i.id}-menos`, 'aria-label': `Una unidad menos de ${i.nombre}` }),
+      boton('+', cambiar((porciones ?? 0) + ppu), { foco: `${i.id}-mas`, 'aria-label': `Una unidad más de ${i.nombre}` }),
+      contando && boton('No contar', cambiar(null), { foco: `${i.id}-nocontar`, 'aria-label': `Dejar de contar unidades de ${i.nombre}` })));
+}
+
 /** «Clara de huevo» no tiene botones propios: se anota bajo su origen. */
 const derivados = (id) => estado.plan.ingredientes.filter((i) => i.fuente === id).map((i) => i.nombre.toLowerCase());
 
@@ -39,7 +62,7 @@ export function vistaAlacena({ redibujar }) {
         estadoDe(i.id) === 'sin_revisar' && etiquetaIngrediente('sin_revisar')),
       h('small', {}, `Se usa en ${n} ${n === 1 ? 'opción' : 'opciones'} esta semana`, otros.length > 0 && ` · Incluye ${otros.join(', ')}`),
       i.preparado_con && i.nota && h('small', {}, i.nota),
-      botones(i, redibujar));
+      botones(i, redibujar), unidades(i, redibujar));
   };
   const filtrar = () => {
     const q = normalizar(busqueda.trim());
@@ -55,7 +78,7 @@ export function vistaAlacena({ redibujar }) {
   buscador.value = busqueda;
   filtrar();
   return [
-    titulo('Alacena'),
+    cabeceraAlacena('inventario'),
     h('a', { class: 'boton principal', href: '#/revisar', onclick: () => { paso = 0; } }, 'Revisar alacena'),
     pendientes > 0 && h('p', { class: 'suave' }, `${pendientes} sin revisar`),
     buscador, lista,
