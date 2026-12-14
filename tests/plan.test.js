@@ -11,6 +11,9 @@ test('detecta planes rotos', () => {
   const p = planCrudo();
   p.semana.lunes.cena[0] = 'no_existe';
   assert.deepEqual(erroresDelPlan(p), ['lunes/cena: opción inválida no_existe']);
+  const q = planCrudo();
+  q.ingredientes.find((i) => i.id === 'gallo_pinto').receta = { arroz: 0, maiz: 1 };
+  assert.deepEqual(erroresDelPlan(q), ['gallo_pinto: no existe el ingrediente maiz', 'gallo_pinto: receta con cantidades inválidas']);
 });
 
 test('usos por semana cuenta opciones distintas', () => {

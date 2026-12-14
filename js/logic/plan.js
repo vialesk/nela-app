@@ -19,9 +19,10 @@ export function erroresDelPlan(plan) {
   const ingredientes = new Set(plan.ingredientes.map((i) => i.id));
   const opciones = new Map(plan.opciones.map((o) => [o.id, o]));
   for (const i of plan.ingredientes) {
-    for (const id of [i.fuente, ...(i.preparado_con ?? [])]) {
+    for (const id of [i.fuente, ...(i.preparado_con ?? []), ...Object.keys(i.receta ?? {})]) {
       if (id && !ingredientes.has(id)) errores.push(`${i.id}: no existe el ingrediente ${id}`);
     }
+    if (Object.values(i.receta ?? {}).some((n) => !(n > 0))) errores.push(`${i.id}: receta con cantidades inválidas`);
   }
   for (const o of plan.opciones) {
     if (!Array.isArray(o.ingredientes) || !o.macros) errores.push(`${o.id}: opción incompleta`);
