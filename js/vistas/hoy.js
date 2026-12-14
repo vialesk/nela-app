@@ -1,5 +1,5 @@
-import { comidaDe, estado, fuerzaDeHoy, posponerMedidas } from '../estado.js';
-import { diaDe, fechaCorta, fechaISO } from '../logic/fechas.js';
+import { comidaDe, estado, fuerzaDeHoy, horas, posponerMedidas } from '../estado.js';
+import { diaDe, fechaCorta, fechaISO, tiempoActual } from '../logic/fechas.js';
 import { evaluarTiempo } from '../logic/disponibilidad.js';
 import { extraDeFuerza } from '../logic/plan.js';
 import { tocaRespaldar } from '../logic/respaldo.js';
@@ -44,7 +44,9 @@ function tarjetaTiempo(tiempo, dia, fecha, redibujar) {
       h('span', { class: 'nombre' }, opcion.nombre), etiquetaOpcion(recomendada.estado)),
     h('p', {}, opcion.texto), detalleEstado(recomendada)];
 
-  return h('section', { class: `tarjeta ${comida ? 'hecha' : ''}`, 'data-tiempo': tiempo.id },
+  // El tiempo de comida de ahora, si falta registrarlo, va resaltado.
+  const esAhora = !comida && fecha === fechaISO(new Date()) && tiempo.id === tiempoActual(new Date(), plan.tiempos, horas());
+  return h('section', { class: `tarjeta ${comida ? 'hecha' : ''} ${esAhora ? 'ahora' : ''}`, 'data-tiempo': tiempo.id },
     h('h2', {}, tiempo.nombre), principal,
     opcion && notaCarneRoja(opcion),
     extra && nota(extra, '🏋️'),
