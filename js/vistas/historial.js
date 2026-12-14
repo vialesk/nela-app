@@ -1,7 +1,8 @@
 import { estado } from '../estado.js';
 import { mejores, resumir, vecesDe } from '../logic/entreno.js';
 import { formatoTiempo } from '../logic/temporizador.js';
-import { h, titulo, volver } from '../ui.js';
+import { boton, h, titulo, volver } from '../ui.js';
+import { pedirBorrar } from './corregir-entreno.js';
 import { nota } from './comun.js';
 import { fechaTexto, numero, rutaEjercicio, tarjetaResumen, textoFila } from './gym-comun.js';
 
@@ -17,7 +18,7 @@ export const listaEntrenos = (entrenos) => h('ul', { class: 'lista' }, entrenos.
 const listaFilas = (ejercicio) => h('ul', { class: 'series' }, ejercicio.filas.map((f) => h('li', {},
   h('span', { class: 'suave' }, `Serie ${f.serie}`), h('span', {}, textoFila(ejercicio, f, true)))));
 
-export function vistaHistorial({ parametro }) {
+export function vistaHistorial({ parametro, ir }) {
   const { entrenos } = estado;
   if (!parametro) {
     return [volver('#/gym', 'Gym'), titulo('Historial'),
@@ -32,6 +33,8 @@ export function vistaHistorial({ parametro }) {
     entreno.ejercicios.map((e) => h('section', { class: 'tarjeta' },
       h('a', { class: 'cuerpo', href: rutaEjercicio(e.nombre) }, h('h2', {}, e.nombre), h('span', { 'aria-hidden': 'true' }, '›')),
       listaFilas(e), e.nota && nota(e.nota, '📝'))),
+    h('a', { class: 'boton', href: `#/corregir/${entreno.inicio}` }, 'Corregir entreno'),
+    boton('Borrar entreno', () => pedirBorrar(entreno, ir), { clase: 'peligro' }),
   ];
 }
 

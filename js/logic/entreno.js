@@ -53,9 +53,9 @@ export function problemaValor(campo, valor) {
 export function problemaEntreno(entreno) {
   for (const e of entreno.ejercicios) {
     for (const f of e.filas) {
-      if (!filaCompleta(e.tipo, f)) return `${e.nombre}, serie ${f.serie}: falta anotar ${OBLIGATORIO[e.tipo] === 'reps' ? 'las reps' : OBLIGATORIO[e.tipo] === 'seg' ? 'los segundos' : 'los minutos'}.`;
       const malo = CAMPOS[e.tipo].find((c) => problemaValor(c, f[c]));
       if (malo) return `${e.nombre}, serie ${f.serie}: revise el número de ${malo}.`;
+      if (!filaCompleta(e.tipo, f)) return `${e.nombre}, serie ${f.serie}: falta anotar ${OBLIGATORIO[e.tipo] === 'reps' ? 'las reps' : OBLIGATORIO[e.tipo] === 'seg' ? 'los segundos' : 'los minutos'}.`;
     }
   }
   return null;

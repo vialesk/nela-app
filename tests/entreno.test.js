@@ -80,6 +80,8 @@ test('corregir un entreno: valida y renumera', () => {
   const b = structuredClone(a);
   b.ejercicios[0].filas[1].reps = null;
   assert.match(E.problemaEntreno(b), /Hip thrust con barra, serie 2: falta anotar las reps/);
+  b.ejercicios[0].filas[1].reps = Number.NaN; // lo que deja un texto inválido
+  assert.match(E.problemaEntreno(b), /revise el número de reps/);
   b.ejercicios[0].filas[1].reps = 8.5;
   assert.match(E.problemaEntreno(b), /revise el número de reps/);
   b.ejercicios[0].filas[1].reps = 8;
