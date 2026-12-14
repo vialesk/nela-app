@@ -74,6 +74,25 @@ test('reemplazar conserva las series hechas', () => {
   assert.deepEqual([viejo.filas.length, nuevo.nombre, nuevo.filas.length, nuevo.series], [1, 'Puente', 3, 3]);
 });
 
+test('corregir un entreno: valida y renumera', () => {
+  const a = E.cerrarEntreno(hacer(7, 40), dia(7, 13));
+  assert.equal(E.problemaEntreno(a), null);
+  const b = structuredClone(a);
+  b.ejercicios[0].filas[1].reps = null;
+  assert.match(E.problemaEntreno(b), /Hip thrust con barra, serie 2: falta anotar las reps/);
+  b.ejercicios[0].filas[1].reps = 8.5;
+  assert.match(E.problemaEntreno(b), /revise el número de reps/);
+  b.ejercicios[0].filas[1].reps = 8;
+  b.ejercicios[0].filas[1].rir = 11;
+  assert.match(E.problemaEntreno(b), /de rir/);
+  b.ejercicios[0].filas.splice(1, 1);
+  b.ejercicios[1].filas = [];
+  const c = E.ordenarEntreno(b);
+  assert.deepEqual(c.ejercicios[0].filas.map((f) => f.serie), [1, 2, 3]);
+  assert.equal(c.ejercicios.length, a.ejercicios.length - 1);
+  assert.equal(E.problemaValor('kg', null), null);
+});
+
 test('mover dentro de los límites', () => {
   assert.deepEqual(E.mover([1, 2, 3], 0, 1), [2, 1, 3]);
   assert.deepEqual(E.mover([1, 2, 3], 2, -1), [1, 3, 2]);

@@ -39,6 +39,34 @@ export function nuevoEjercicio({ nombre, series, reps, descanso_s }, entrenos) {
   };
 }
 
+const LIMITES = { kg: [0, 1000], reps: [1, 999, true], rir: [0, 10, true], seg: [1, 36000, true], min: [0.01, 1440], km: [0, 1000] };
+
+/** Revisa un valor anotado: null si sirve; si no, el problema. Los vacíos opcionales sirven. */
+export function problemaValor(campo, valor) {
+  if (valor == null) return null;
+  const [min, max, entero] = LIMITES[campo];
+  if (!Number.isFinite(valor) || valor < min || valor > max || (entero && !Number.isInteger(valor))) return 'número fuera de rango';
+  return null;
+}
+
+/** Revisa un entreno corregido. Devuelve un mensaje para mostrar, o null si se puede guardar. */
+export function problemaEntreno(entreno) {
+  for (const e of entreno.ejercicios) {
+    for (const f of e.filas) {
+      if (!filaCompleta(e.tipo, f)) return `${e.nombre}, serie ${f.serie}: falta anotar ${OBLIGATORIO[e.tipo] === 'reps' ? 'las reps' : OBLIGATORIO[e.tipo] === 'seg' ? 'los segundos' : 'los minutos'}.`;
+      const malo = CAMPOS[e.tipo].find((c) => problemaValor(c, f[c]));
+      if (malo) return `${e.nombre}, serie ${f.serie}: revise el número de ${malo}.`;
+    }
+  }
+  return null;
+}
+
+/** Quita ejercicios sin series y renumera las series, para que «Anterior» siga coincidiendo. */
+export const ordenarEntreno = (entreno) => ({
+  ...entreno,
+  ejercicios: entreno.ejercicios.filter((e) => e.filas.length).map((e) => ({ ...e, filas: e.filas.map((f, i) => ({ ...f, serie: i + 1 })) })),
+});
+
 export const crearEntreno = (sesion, entrenos, ahora, fecha) => ({
   inicio: ahora.toISOString(), fecha, sesion: sesion.id, nombre: sesion.nombre, descanso: null,
   ejercicios: sesion.ejercicios.map((e) => nuevoEjercicio(e, entrenos)),
