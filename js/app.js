@@ -1,7 +1,8 @@
 // Arranque, navegación por pestañas y service worker.
 import { actualizarPlan, cargarDatos, estado } from './estado.js';
 import { mantenerEncendida, pintar } from './entreno-activo.js';
-import { avisar, boton, h } from './ui.js';
+import { avisar, boton, conTransicion, h } from './ui.js';
+import { icono } from './iconos.js';
 import { vistaHoy } from './vistas/hoy.js';
 import { vistaAhora, vistaComidas, vistaOpcion } from './vistas/comidas.js';
 import { vistaAlacena, vistaRevisar } from './vistas/alacena.js';
@@ -37,6 +38,42 @@ const RUTAS = {
 };
 
 const contenedor = document.getElementById('vista');
+const barra = document.getElementById('barra');
+const [barraIzq, barraTitulo, barraDer] = barra.children;
+let observador = null;
+
+for (const a of document.querySelectorAll('#pestanas a[data-icono]')) a.prepend(icono(a.dataset.icono));
+
+/**
+ * Barra superior al estilo iOS: «volver» y las acciones del título pasan a la barra;
+ * cuando el título grande se esconde bajo ella, aparece el título compacto sobre vidrio.
+ */
+function montarBarra() {
+  barraIzq.replaceChildren(...contenedor.querySelectorAll(':scope > .volver'));
+  const cabecera = contenedor.querySelector(':scope > .titulo');
+  barraDer.replaceChildren(...(cabecera ? [...cabecera.children].filter((e) => e.tagName !== 'H1') : []));
+  const h1 = contenedor.querySelector('h1');
+  barraTitulo.textContent = h1?.textContent ?? '';
+  document.body.classList.toggle('sin-barra', Boolean(contenedor.querySelector('.cabecera')));
+  observador?.disconnect();
+  document.body.classList.remove('compacta');
+  if (!h1 || !('IntersectionObserver' in window)) return;
+  observador = new IntersectionObserver(([e]) => {
+    document.body.classList.toggle('compacta', !e.isIntersecting && e.boundingClientRect.top < e.rootBounds.top + 1);
+  }, { rootMargin: `-${barra.offsetHeight}px 0px 0px 0px` });
+  observador.observe(h1);
+}
+
+// Profundidad de cada pantalla, para animar «push» al entrar a un detalle y «pop» al volver.
+const RAICES = new Set(['hoy', 'comidas', 'alacena', 'compras', 'gym']);
+const DETALLES = new Set(['opcion', 'ejercicio', 'editar', 'corregir', 'terminar']);
+const profundidad = (r) => (RAICES.has(r.nombre) ? 0 : DETALLES.has(r.nombre) || (r.nombre === 'historial' && r.parametro) ? 2 : 1);
+function direccion(desde, hacia) {
+  if (!desde) return null;
+  if ((desde.pestana ?? 'x') !== (hacia.pestana ?? desde.pestana)) return 'fundido';
+  const [a, b] = [profundidad(desde), profundidad(hacia)];
+  return b > a ? 'push' : b < a ? 'pop' : 'fundido';
+}
 const posiciones = new Map(); // ruta -> scroll, para volver al mismo lugar desde un detalle
 let rutaActual = null;
 let anterior = null; // pantalla desde la que se abrió un detalle
@@ -62,6 +99,7 @@ function dibujar({ enfocarTitulo = false } = {}) {
   scrollTo(0, enfocarTitulo ? 0 : y);
   const destino = enfocarTitulo ? contenedor.querySelector('h1') : foco && contenedor.querySelector(`[data-foco="${CSS.escape(foco)}"]`);
   destino?.focus({ preventScroll: true });
+  montarBarra();
   pintar();
   mantenerEncendida(ruta.nombre === 'entreno');
 }
@@ -74,12 +112,18 @@ function ir(ruta) {
 
 function navegar() {
   const ruta = leerRuta();
+  const tipo = direccion(rutaActual, ruta);
   if (ruta.desde && rutaActual?.nombre !== ruta.nombre) anterior = rutaActual?.texto && ruta.desde.includes(rutaActual.pestana) ? rutaActual : null;
   rutaActual = { ...ruta, ruta: location.hash || '#/hoy' };
-  dibujar({ enfocarTitulo: true });
-  const y = posiciones.get(rutaActual.ruta);
-  if (y != null) scrollTo(0, y);
-  else contenedor.querySelector('[data-pendiente]')?.scrollIntoView(); // retoma el entreno donde iba
+  const actual = rutaActual;
+  const mostrar = () => {
+    dibujar({ enfocarTitulo: true });
+    const y = posiciones.get(actual.ruta);
+    if (y != null) scrollTo(0, y);
+    else contenedor.querySelector('[data-pendiente]')?.scrollIntoView(); // retoma el entreno donde iba
+  };
+  if (tipo) conTransicion(mostrar, tipo);
+  else mostrar();
 }
 
 history.scrollRestoration = 'manual';
