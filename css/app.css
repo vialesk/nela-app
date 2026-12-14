@@ -126,5 +126,19 @@ textarea, dialog input, .campos input { width: 100%; min-height: 46px; padding: 
 .datos dt { color: var(--suave); font-size: .875rem; }
 .datos dd { margin: 0; font-size: 1.3rem; font-weight: 700; }
 
+.segmento { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .25rem; margin: .5rem 0; padding: .25rem; border-radius: 14px; background: var(--borde); }
+.segmento > a, .segmento > .boton { display: flex; align-items: center; justify-content: center; min-height: 44px; margin: 0; border: 0; border-radius: 11px; background: transparent; color: var(--texto); font-weight: 600; text-decoration: none; }
+.segmento > [aria-current], .segmento > [aria-pressed="true"] { background: var(--tarjeta); box-shadow: 0 1px 3px #0003; }
+.unidades { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .4rem; }
+.unidades > span { flex: 1 1 9rem; }
+.unidades .fila { flex: none; gap: .35rem; }
+.unidades .boton { width: auto; min-width: 44px; margin: 0; padding: .3rem .6rem; border-color: var(--borde); color: var(--texto); }
+label.compra { display: flex; align-items: flex-start; gap: .75rem; min-height: 44px; cursor: pointer; }
+label.compra > span { flex: 1; }
+label.compra input { flex: none; width: 1.6rem; height: 1.6rem; margin: .1rem 0 0; accent-color: var(--acento); }
+label.compra:has(input:checked) .nombre { text-decoration: line-through; }
+.cant { flex: 0 1 auto; min-width: 0; max-width: 55%; font-weight: 600; text-align: right; }
+.m-revisar .cant, .m-recordar .cant { color: var(--suave); font-weight: 400; }
+
 dialog { width: calc(100% - 2rem); max-width: 24rem; border: 0; border-radius: 18px; padding: 1.25rem; background: var(--tarjeta); color: var(--texto); }
 dialog::backdrop { background: #0008; }
