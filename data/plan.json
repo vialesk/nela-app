@@ -953,6 +953,11 @@
         "arroz",
         "frijoles"
       ],
+      "receta": {
+        "arroz": 0.5,
+        "frijoles": 0.17
+      },
+      "nota_receta": "Aproximado: porciones de arroz y de frijoles por cada porción de gallo pinto (proporción 2:1 arroz:frijoles)",
       "bloquea": true
     },
     {
