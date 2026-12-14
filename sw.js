@@ -1,5 +1,5 @@
 // Cambie VERSION en cada release: así los teléfonos descargan los archivos nuevos.
-const VERSION = '1.2.0';
+const VERSION = '1.3.0';
 
 // github.io comparte almacenamiento entre proyectos: el prefijo evita tocar cachés ajenas.
 const PREFIJO = 'mi-plan-';
@@ -26,6 +26,7 @@ const ARCHIVOS = [
   'js/logic/fechas.js',
   'js/logic/objetivo.js',
   'js/logic/plan.js',
+  'js/logic/progreso.js',
   'js/logic/progresion.js',
   'js/logic/respaldo.js',
   'js/logic/rutina.js',
