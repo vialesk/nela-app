@@ -1,7 +1,7 @@
 import { estado, filaAlacena, guardarCompra, horas, terminarCompra } from '../estado.js';
 import { HORIZONTES, listaDeCompras, tiemposDelHorizonte } from '../logic/compras.js';
 import { fechaCorta } from '../logic/fechas.js';
-import { avisar, boton, ESTADOS_INGREDIENTE, h } from '../ui.js';
+import { avisar, boton, ESTADOS_INGREDIENTE, h, conTransicion } from '../ui.js';
 import { NOMBRE_DIA, nota } from './comun.js';
 import { cantidad, porciones } from './unidades.js';
 import { cabeceraAlacena } from './alacena.js';
@@ -70,7 +70,7 @@ export function vistaCompras({ redibujar }) {
     cabeceraAlacena('compras'),
     h('div', { class: 'segmento', role: 'group', 'aria-label': 'Para cuántos días' }, HORIZONTES.map((d) => boton(`${d} días`, async () => {
       await guardarCompra({ horizonte: d });
-      redibujar();
+      conTransicion(redibujar);
     }, { 'aria-pressed': String(compra.horizonte === d), foco: `horizonte-${d}` }))),
     primero && h('p', { class: 'suave' },
       `Desde ${plan.tiempos.find((t) => t.id === primero.tiempo).nombre.toLowerCase()} del ${NOMBRE_DIA[primero.dia].toLowerCase()} ${fechaCorta(desdeISO(primero.fecha))} `
